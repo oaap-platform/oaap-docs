@@ -78,9 +78,9 @@ drei Arten von Bausteinen:
 | **App-Instanzen** | die eigentlichen Anwendungen der Mandanten | ein oder mehrere Container je Instanz, **eigenes Netz je Instanz** |
 | **Host-Worker** `oaap-deployd` | führt alle Zustandsänderungen aus: Container starten, Netze, Caddy-Konfiguration | systemd-Dienst, **root**, `app/appctl.py` |
 
-Weiter: [RFC-0002 Security-First](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0002-security-first-access-model.md),
-[oaap.core.gateway](https://github.com/MDJoerg/oaap-spec/blob/main/spec/oaap.core.gateway.md),
-[oaap.core.host](https://github.com/MDJoerg/oaap-spec/blob/main/spec/oaap.core.host.md).
+Weiter: [RFC-0002 Security-First](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0002-security-first-access-model.md),
+[oaap.core.gateway](https://github.com/oaap-platform/oaap-spec/blob/main/spec/oaap.core.gateway.md),
+[oaap.core.host](https://github.com/oaap-platform/oaap-spec/blob/main/spec/oaap.core.host.md).
 
 ---
 
@@ -170,10 +170,10 @@ Mandanten-Kürzel stehen damit in Zertifikaten und sind über die
 Certificate-Transparency-Logs **öffentlich**. Deshalb sind sie
 standardmäßig nichtssagend gewählt.
 
-Weiter: [App-Deployment-Contract](https://github.com/MDJoerg/oaap-spec/blob/main/docs/app-deployment-contract.md)
+Weiter: [App-Deployment-Contract](https://github.com/oaap-platform/oaap-spec/blob/main/docs/app-deployment-contract.md)
 (was eine App vom Gateway garantiert bekommt),
-[oaap.core.identity](https://github.com/MDJoerg/oaap-spec/blob/main/spec/oaap.core.identity.md),
-[RFC-0010 Drosselung](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0010-public-route-throttling.md).
+[oaap.core.identity](https://github.com/oaap-platform/oaap-spec/blob/main/spec/oaap.core.identity.md),
+[RFC-0010 Drosselung](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0010-public-route-throttling.md).
 
 ---
 
@@ -224,8 +224,8 @@ flowchart LR
   Anmeldung wie von außen, öffentliche Routen anderer Apps sind also
   erreichbar. Details in §12.
 
-Weiter: [RFC-0016 App-Isolation](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0016-app-isolation-and-multi-container-apps.md),
-[oaap.apps.runtime §2.11](https://github.com/MDJoerg/oaap-spec/blob/main/spec/oaap.apps.runtime.md).
+Weiter: [RFC-0016 App-Isolation](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0016-app-isolation-and-multi-container-apps.md),
+[oaap.apps.runtime §2.11](https://github.com/oaap-platform/oaap-spec/blob/main/spec/oaap.apps.runtime.md).
 
 ---
 
@@ -257,9 +257,9 @@ Zwei Sätze gehören immer dazu:
    Mandantenprotokoll. Gegen root auf dem Host ist das Protokoll keine
    Sicherheitsgrenze.
 
-Weiter: [RFC-0022 Mandant als Grenze](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0022-tenant-as-boundary.md)
+Weiter: [RFC-0022 Mandant als Grenze](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0022-tenant-as-boundary.md)
 (v. a. *Non-goals* und *Security considerations*),
-[oaap.core.tenant §1.4, §1.7, §3](https://github.com/MDJoerg/oaap-spec/blob/main/spec/oaap.core.tenant.md).
+[oaap.core.tenant §1.4, §1.7, §3](https://github.com/oaap-platform/oaap-spec/blob/main/spec/oaap.core.tenant.md).
 
 ---
 
@@ -399,9 +399,9 @@ flowchart LR
   frischen Maschine baut alle Instanzen neu auf, ohne Setup-Assistent.
   Zuletzt am 05.09.2026 als echter Durchlauf geprüft.
 
-Weiter: [oaap.data.backup](https://github.com/MDJoerg/oaap-spec/blob/main/spec/oaap.data.backup.md),
-[RFC-0029](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0029-scheduled-backups-and-generations.md),
-[ops/README.md](https://github.com/MDJoerg/oaap-reference/blob/main/ops/README.md).
+Weiter: [oaap.data.backup](https://github.com/oaap-platform/oaap-spec/blob/main/spec/oaap.data.backup.md),
+[RFC-0029](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0029-scheduled-backups-and-generations.md),
+[ops/README.md](https://github.com/oaap-platform/oaap-reference/blob/main/ops/README.md).
 
 ---
 
@@ -425,8 +425,8 @@ verwaltet OAAP nicht**, sie bleiben Sache des Betreibers.
 | Mandantenaktionen (inkl. Betreiber) | `data/audit/tenant-log.jsonl` | unbegrenzt, keine Rotation |
 | Installation, Update, Backup | `/var/log/oaap-*.log` | keine Rotation |
 
-Weiter: [oaap.core.updates](https://github.com/MDJoerg/oaap-spec/blob/main/spec/oaap.core.updates.md),
-[RFC-0038 Instanz-Diagnose](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0038-instance-diagnostics.md).
+Weiter: [oaap.core.updates](https://github.com/oaap-platform/oaap-spec/blob/main/spec/oaap.core.updates.md),
+[RFC-0038 Instanz-Diagnose](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0038-instance-diagnostics.md).
 
 ---
 
@@ -518,10 +518,10 @@ in `oaap-reference/test/` (je Fähigkeit eine Datei).
 
 | Thema | Dokument |
 | ----- | -------- |
-| Grundsätze | [oaap-spec: Prozess und Prinzipien](https://github.com/MDJoerg/oaap-spec/blob/main/README.md), [RFC-0001 Capability-Modell](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0001-capability-model.md) |
-| Alle Fähigkeiten | [Spec-Index](https://github.com/MDJoerg/oaap-spec/blob/main/spec/README.md), [RFC-Index](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/README.md) |
-| Zugangsmodell | [RFC-0002](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0002-security-first-access-model.md), [RFC-0008 server_admin](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0008-server-admin-role.md), [RFC-0027 API-Schlüssel](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0027-machine-principals-and-api-keys.md) |
-| Mandanten | [RFC-0022](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0022-tenant-as-boundary.md), [RFC-0041 externer Anmeldedienst](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0041-external-identity-providers.md), [RFC-0042 Mandant als Ort](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0042-the-tenant-as-a-place.md) |
-| Apps | [App-Deployment-Contract](https://github.com/MDJoerg/oaap-spec/blob/main/docs/app-deployment-contract.md), [RFC-0016 Isolation](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0016-app-isolation-and-multi-container-apps.md), [RFC-0015 Nicht-HTTP](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0015-non-http-endpoints.md) |
-| Netz nach außen | [RFC-0033 Connector](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0033-destinations-and-the-connector.md), [RFC-0044 Fernzugang](https://github.com/MDJoerg/oaap-spec/blob/main/rfcs/RFC-0044-remote-access-into-instance-networks.md) |
-| Betrieb | [Server aufsetzen](../szenarien/server-aufsetzen.md), [Backup-Skripte](https://github.com/MDJoerg/oaap-reference/blob/main/ops/README.md) |
+| Grundsätze | [oaap-spec: Prozess und Prinzipien](https://github.com/oaap-platform/oaap-spec/blob/main/README.md), [RFC-0001 Capability-Modell](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0001-capability-model.md) |
+| Alle Fähigkeiten | [Spec-Index](https://github.com/oaap-platform/oaap-spec/blob/main/spec/README.md), [RFC-Index](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/README.md) |
+| Zugangsmodell | [RFC-0002](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0002-security-first-access-model.md), [RFC-0008 server_admin](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0008-server-admin-role.md), [RFC-0027 API-Schlüssel](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0027-machine-principals-and-api-keys.md) |
+| Mandanten | [RFC-0022](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0022-tenant-as-boundary.md), [RFC-0041 externer Anmeldedienst](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0041-external-identity-providers.md), [RFC-0042 Mandant als Ort](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0042-the-tenant-as-a-place.md) |
+| Apps | [App-Deployment-Contract](https://github.com/oaap-platform/oaap-spec/blob/main/docs/app-deployment-contract.md), [RFC-0016 Isolation](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0016-app-isolation-and-multi-container-apps.md), [RFC-0015 Nicht-HTTP](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0015-non-http-endpoints.md) |
+| Netz nach außen | [RFC-0033 Connector](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0033-destinations-and-the-connector.md), [RFC-0044 Fernzugang](https://github.com/oaap-platform/oaap-spec/blob/main/rfcs/RFC-0044-remote-access-into-instance-networks.md) |
+| Betrieb | [Server aufsetzen](../szenarien/server-aufsetzen.md), [Backup-Skripte](https://github.com/oaap-platform/oaap-reference/blob/main/ops/README.md) |

@@ -19,7 +19,7 @@ Ein Vorgang verlässt den Mandanten nie; an einen anderen Mandanten geht nur ein
 ## 1. Einrichten (Betreiber und Mandanten-Admin)
 
 ```sh
-sudo oaap app install https://github.com/MDJoerg/oaap-apps --path apps/vorgaenge \
+sudo oaap app install https://github.com/oaap-platform/oaap-apps --path apps/vorgaenge \
   --tenant <mandant> --name vorgaenge
 ```
 
@@ -86,7 +86,7 @@ Namen von Bearbeitenden, nicht gewählte Kommentare.
 Erklärt eine App im Manifest `cases: {submit: true}` (Manifest 0.9), bekommt sie
 `OAAP_CASES_URL` und `OAAP_CASES_KEY`. Der Schlüssel gilt nur an dieser Tür;
 die Plattform erneuert ihn 30 Tage vor Ablauf selbst (mit Neustart des
-Containers). Einzelheiten: [README der App](https://github.com/MDJoerg/oaap-apps/tree/main/apps/vorgaenge).
+Containers). Einzelheiten: [README der App](https://github.com/oaap-platform/oaap-apps/tree/main/apps/vorgaenge).
 
 ## 6. Der Knoten meldet seinen Neustart (seit Plattform 0.1.222, App 0.3.0)
 

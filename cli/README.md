@@ -211,8 +211,8 @@ erlaubt mehrere Instanzen derselben App, `--channel` wählt Test- oder
 Produktiv-Kanal (Standard: production).
 
 ```sh
-sudo oaap app install https://github.com/MDJoerg/oaap-store --path apps/uptime-kuma
-sudo oaap app install https://github.com/MDJoerg/oaap-apps --path apps/studio --channel test
+sudo oaap app install https://github.com/oaap-platform/oaap-store --path apps/uptime-kuma
+sudo oaap app install https://github.com/oaap-platform/oaap-apps --path apps/studio --channel test
 sudo oaap app install <git-url> --name crm-test --channel test
 ```
 
@@ -395,7 +395,7 @@ die Reihenfolge (RFC-0012).
 
 ```sh
 sudo oaap store add-source \
-  https://raw.githubusercontent.com/MDJoerg/oaap-apps/main/oaap-store.json \
+  https://raw.githubusercontent.com/oaap-platform/oaap-apps/main/oaap-store.json \
   --name "OAAP Plattform-Apps"
 ```
 

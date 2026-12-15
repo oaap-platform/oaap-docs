@@ -37,7 +37,7 @@ STAMP = "Geprüft gegen"
 # Der Vermerk steht als Zitat oben auf der Seite; ein Satz, der nur
 # DARÜBER spricht (AGENTS.md), ist keiner.
 STAMP_LINE = re.compile(r"^>\s*" + STAMP, re.M)
-OWN_LINK = re.compile(r"https?://github\.com/MDJoerg/oaap-[a-z-]+", re.I)
+OWN_LINK = re.compile(r"https?://github\.com/(?:oaap-platform|MDJoerg)/oaap-[a-z-]+", re.I)
 SKIP_DIRS = {".git", "node_modules"}
 
 

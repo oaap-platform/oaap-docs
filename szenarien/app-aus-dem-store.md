@@ -21,7 +21,7 @@ lang: de
 Dasselbe per CLI:
 
 ```sh
-sudo oaap app install https://github.com/MDJoerg/oaap-store --path apps/<app-id>
+sudo oaap app install https://github.com/oaap-platform/oaap-store --path apps/<app-id>
 ```
 
 ## Konfigurieren
@@ -41,7 +41,7 @@ Neuinstallation unter gleichem Namen mit bestehendem Storage.
 Per CLI ist es wörtlich dieselbe Installation noch einmal:
 
 ```sh
-sudo oaap app install https://github.com/MDJoerg/oaap-store --path apps/<app-id>
+sudo oaap app install https://github.com/oaap-platform/oaap-store --path apps/<app-id>
 ```
 
 ### Besonderheit wrapped Apps (fremde Software im OAAP-Mantel)

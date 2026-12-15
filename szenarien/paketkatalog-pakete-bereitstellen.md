@@ -23,7 +23,7 @@ baut und ausführt — wer hier freigibt, bestimmt, was Mandanten installieren k
 
 ```sh
 # die App installieren, z. B. im Betreiber-Mandanten
-sudo oaap app install https://github.com/MDJoerg/oaap-apps --path apps/package-catalog --name <katalog>
+sudo oaap app install https://github.com/oaap-platform/oaap-apps --path apps/package-catalog --name <katalog>
 # den Katalog zur Store-Quelle des Knotens machen
 sudo oaap store add-catalog <katalog> --name "Betreiber-Katalog"
 ```

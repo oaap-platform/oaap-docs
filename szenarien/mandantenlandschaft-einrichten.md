@@ -78,7 +78,7 @@ sie selbst bis in ein SAP-System bringen soll (Schritt 7).
 
 1. Im Store **help** installieren (`<hilfe>`).
 2. Eine Destination **`docs-origin`** anlegen und der Hilfe zuordnen:
-   Ziel `https://codeload.github.com/MDJoerg/oaap-docs` (direkt das
+   Ziel `https://codeload.github.com/oaap-platform/oaap-docs` (direkt das
    Archiv, nicht `github.com` — die Hilfe folgt keiner Weiterleitung),
    Anmeldung keine. Wie das geht:
    [Destination im Portal anlegen und zuordnen](destination-im-portal.md)

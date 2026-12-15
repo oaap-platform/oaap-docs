@@ -129,7 +129,7 @@ ein Archiv mit derselben Prüfsumme wie auf dem Knoten.
 
 Mehr dazu, auch zum Tresor (Wechselplatte, RFC-0053) und zum umgekehrten
 Weg für Knoten hinter fremder Firewall:
-[ops/README.md](https://github.com/MDJoerg/oaap-reference/blob/main/ops/README.md).
+[ops/README.md](https://github.com/oaap-platform/oaap-reference/blob/main/ops/README.md).
 
 ## Mandanten: einzeln sichern oder ausnehmen
 

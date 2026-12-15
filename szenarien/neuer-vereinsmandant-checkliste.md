@@ -209,7 +209,7 @@ Das ist die Messung, die uns fehlt.
 3. Rechte ansehen: Installiere die Verwaltungs-App einmal in den Mandanten —
 
 ```sh
-sudo oaap app install https://github.com/MDJoerg/oaap-apps --path apps/rollen-rechte \
+sudo oaap app install https://github.com/oaap-platform/oaap-apps --path apps/rollen-rechte \
   --tenant <mandant> --name rechte --confirm-administer
 ```
 

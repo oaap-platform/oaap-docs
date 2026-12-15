@@ -17,7 +17,7 @@ sudo-Recht.
 
 ```sh
 sudo apt install -y git
-git clone https://github.com/MDJoerg/oaap-reference
+git clone https://github.com/oaap-platform/oaap-reference
 cd oaap-reference && sudo bash install.sh
 ```
 
