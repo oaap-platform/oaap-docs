@@ -768,3 +768,20 @@ Prüfen von außen: `curl -sI -H "Authorization: Bearer x" https://<anmeldediens
 - Jede Änderung steht im Mandantenlog (`instance.login-required`). Gemessen auf `oaap-test`: vorher antwortet die App, mit Schalter kommt 303 zur Anmeldung (Browser) bzw. 401 (falscher Schlüssel).
 
 **Weiterführend:** F33, RFC-0092.
+
+### F39 – Kann die Adresse des Mandanten die Webseite zeigen statt des Portals?
+
+*Stichwörter: Hauptadresse, Webseite, Webbaukasten, Portalname, portal, partner, Mandantenadresse, eigene Domain, front*
+
+**Kurzantwort:** Ja, ab 0.1.522 (RFC-0115 §18). Die Mandantenadresse `<mandant>.<basisdomain>` (und die eigene Domain des Mandanten, wenn sie gilt) zeigt dann eine App des Mandanten, zum Beispiel die Webseite aus dem Webbaukasten. Besucher sehen keinen Instanznamen. Das Portal und die Anmeldung ziehen nach `portal.<mandant>.<basisdomain>` um. Unter diesem Namen antwortet das Portal ohnehin immer.
+
+- **Portal:** **Mandant → Adressen**. Der Mandantenverwalter setzt das für den eigenen Mandanten, der Server-Admin für jeden (außer dem Standard-Mandanten). Die App wird dabei neu gestartet, damit sie ihre neue Adresse kennt (`OAAP_INSTANCE_NAMES` nennt die Mandantenadresse zuerst).
+- **Maschine:** `sudo oaap tenant front <mandant> <instanz>`, zurück mit `off`; danach `sudo oaap app restart <instanz>`.
+- **Welche Apps:** nur eine App, deren Paket es erlaubt (Manifest `front`). Der Webbaukasten bietet sich als einfache Webseite und als Ausgabe an, nie als Redaktion. Eine Probe (Kopie mit Produktivdaten) nie.
+- **Portalname:** statt `portal` ein anderer, etwa `partner` (**Mandant → Adressen → Name des Portals**, oder `sudo oaap tenant portal-name <mandant> partner`). Der alte Name antwortet 30 Tage weiter. Der Name ist kein Geheimnis: jedes Zertifikat wird öffentlich verzeichnet.
+- **Was bleibt:** Schnittstellen (Tore) und die Kopplung bleiben unter der Mandantenadresse erreichbar. Die Webseite bekommt das Anmelde-Cookie des Portals nicht.
+- **Achtung:** alte Links auf Portalseiten unter der Mandantenadresse (etwa `/instances/…` aus einer alten Mail) führen danach zur Webseite, nicht mehr ins Portal.
+- **Hinter einem Edge mit eigener Domain:** `portal.<domain>` muss das Edge ebenfalls hierher leiten, falls es nicht schon alle Namen der Domain abdeckt.
+- Jede Änderung steht im Mandantenlog (`tenant.front`). Die Gesundheitsseite des Mandanten zeigt die Hauptadresse.
+
+**Weiterführend:** F4, F27, F28, RFC-0115 §18.
