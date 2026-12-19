@@ -2,8 +2,8 @@
 id: cli/tenant
 title: "oaap tenant"
 audience: [server_admin, support]
-checked_against: "0.1.325"
-checked_on: 2026-11-20
+checked_against: "0.1.525"
+checked_on: 2026-12-19
 lang: en
 tags: [cli, tenant]
 ---
@@ -18,7 +18,7 @@ accounts and tenants of this node (oaap.core.tenant).
 ## Usage
 
 ```sh
-oaap tenant {list,show,check,log,create,rename,face,idp,policy,adopt,remove,build,recipe,egress,allow,disallow} [name] [target] [options]
+oaap tenant {list,show,check,log,create,rename,face,idp,policy,adopt,remove,build,recipe,egress,allow,disallow,domain,domains,templates,people,shortlinks,org,shares,front,portal-name} [name] [target] [options]
 ```
 
 ## Arguments
@@ -26,9 +26,11 @@ oaap tenant {list,show,check,log,create,rename,face,idp,policy,adopt,remove,buil
 | Argument | Meaning |
 |---|---|
 | `action` | what to do -- see Actions below |
+| `--block BLOCK_APP` | for 'templates': the app id whose assistant templates this tenant no longer gets free |
+| `--unblock UNBLOCK_APP` | for 'templates': give an app's templates back |
 | `--archive ARCHIVE` | for 'adopt': the tenant archive to take on. Only onto a node that is EMPTY for this tenant -- every collision is named and nothing is merged (RFC-0041 K6) |
 | `name` | tenant label (default: 'default') |
-| `target` | the new label, for 'rename' |
+| `target` | the new label, for 'rename'; for 'domain': a domain to bind (RFC-0115), or check\|off\|remove; for 'shortlinks': an instance, or show\|off\|pull\|twin\|check (RFC-0144); for 'org': show\|refresh (RFC-0131); for 'front': an instance or off; for 'portal-name': the new name (RFC-0115 §18) |
 | `--name TITLE` | the customer's name in plain words, e.g. 'Kunde Meier GmbH' |
 | `--account ACCOUNT` | account reference (UUID) this tenant belongs to |
 | `--account-name ACCOUNT_NAME` | cached display name of that account |
@@ -50,12 +52,15 @@ oaap tenant {list,show,check,log,create,rename,face,idp,policy,adopt,remove,buil
 | `--tenant RECIPE_TENANT` | for 'recipe preview\|run': the existing tenant the recipe works in |
 | `--fingerprint FINGERPRINT` | for 'build\|recipe confirm': the SHA-256 a human compared (a step with done_when server.compared, RFC-0109) |
 | `--text RECIPE_TEXT` | for 'recipe request': what the tenant needs, in words |
+| `--reject` | for 'recipe close': the request is rejected (--text says why) |
 | `--refresh` | for 'recipe requests': read the cases back now |
 | `--param KEY=VALUE` | for 'build start': a parameter of the profile -- repeatable |
 | `--purge-instances` | for 'build rollback': delete the data of the instances this build installed, too |
 | `--purge-accounts` | for 'build rollback': delete the tenant's local accounts with it (never a server_admin, never one with a working API key; realm persons stay) |
 | `--step STEP` | for 'build confirm': the waiting step |
+| `--handout-file HANDOUT_FILE` | for 'build start\|continue\|confirm': where the participants' initial passwords go (default <build-id>-handout.csv here; never over a file that exists) |
 | `--json` | for 'build': the state as JSON |
+| `--do PARTICIPANTS_DO` | for 'build participants': lock, unlock or delete the participants this build made (RFC-0055 §19 T5) |
 | `--close` | for 'egress': close this tenant; its instances start no connection of their own |
 | `--open` | for 'egress': open it again, with --reason |
 | `--except-instance EXCEPT_INSTANCE` | for 'egress': except one instance, with --reason |
@@ -95,5 +100,14 @@ Whether an action needs `sudo` is read from the rule the node enforces, with the
 | `egress` | yes |
 | `allow` | yes |
 | `disallow` | yes |
+| `domain` | yes |
+| `domains` | yes |
+| `templates` | yes |
+| `people` | yes |
+| `shortlinks` | yes |
+| `org` | yes |
+| `shares` | yes |
+| `front` | yes |
+| `portal-name` | yes |
 
-Generated from the parser of reference 0.1.325. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.525. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

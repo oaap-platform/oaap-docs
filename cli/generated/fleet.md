@@ -2,8 +2,8 @@
 id: cli/fleet
 title: "oaap fleet"
 audience: [server_admin]
-checked_against: "0.1.325"
-checked_on: 2026-11-20
+checked_against: "0.1.525"
+checked_on: 2026-12-19
 lang: en
 tags: [cli, fleet]
 ---
@@ -18,22 +18,31 @@ the fleet: keys for /fleet/status (RFC-0021), the hub, disclosure, pairing (RFC-
 ## Usage
 
 ```sh
-oaap fleet {key,hub,disclose,pair} {issue,list,revoke,show,twin,count,pseudonym,names,default,code,offer,entry,apply,classes,unpair,remove} [label] [options]
+oaap fleet {key,hub,disclose,pair,command} {issue,list,revoke,show,twin,count,pseudonym,names,default,code,offer,entry,apply,classes,unpair,remove,enable,disable,accept,refuse,key,add,send,run,link,unlink} [label] [extra] [options]
 ```
 
 ## Arguments
 
 | Argument | Meaning |
 |---|---|
-| `object` | (one of `key`, `hub`, `disclose`, `pair`) |
+| `object` | (one of `key`, `hub`, `disclose`, `pair`, `command`) |
 | `action` | what to do -- see Actions below |
-| `--via VIA` | for 'pair code': the entry the node sends through (default: this hub directly, RFC-0085 stage 3) |
+| `--ttl TTL` | for 'command send': expiry, e.g. 15m (default), at most 24h |
+| `--wait WAIT` | for 'command send': seconds to wait for the answer (default `0`) |
+| `--at CMD_AT` | for 'command send <node> reboot.plan': 'YYYY-MM-DD HH:MM' on the node's clock, at least 24 h ahead |
+| `--reason CMD_REASON` | for 'command send <node> reboot.plan\|reboot.cancel': why, in words every tenant can read |
+| `--instance CMD_INSTANCE` | for 'command send <node> instance.restart\|instance.standby\|instance.wake': the instance on that node |
+| `--for CMD_FOR` | for 'command link\|unlink <node>': the tenant ON THIS HUB whose tenant_admin may send tenant commands to --tenant on that node (RFC-0089 stage 4) |
+| `--scope CMD_SCOPE` | for 'command send': 'node' (default) or 'tenant:<label>' -- the node refuses an instance outside that tenant (RFC-0089 stage 3) |
+| `--via VIA` | for 'pair code': the entry the node sends through (default: this hub directly, RFC-0085 stage 3); for 'command send': the entry to publish through (default: where the node was last seen) |
 | `--lan` | for 'pair code' (direct): the node sits in this hub's LAN and connects to its LAN address |
 | `--replace` | for 'pair code': the node was reinstalled; its old key goes |
+| `--old-form` | for 'pair code': write OAAP-PAIR1 instead of an OAAP-COUPLE1 ticket (a node older than 0.1.486 reads only that) |
 | `--classes CLASSES` | for 'pair apply\|classes': what this node sends, e.g. alive,metrics,status,events (alive always) |
 | `--out OUT` | for 'pair code': write the code to this file (0600) |
-| `--tenant TENANT` | for 'disclose': set this tenant's level instead of the node's ceiling (RFC-0087 §4) |
+| `--tenant TENANT` | for 'disclose': set this tenant's level instead of the node's ceiling (RFC-0087 §4); for 'command send <node> backup.tenant': the tenant's label on that node |
 | `label` | who watches, e.g. fleetview@oaap-demo; for 'hub twin' the tenant whose twin the fleet writes (default oaap-ops) |
+| `extra` | for 'command send <node> <verb>': the verb |
 
 ## Actions
 
@@ -57,5 +66,15 @@ Whether an action needs `sudo` is read from the rule the node enforces, with the
 | `classes` | yes |
 | `unpair` | yes |
 | `remove` | yes |
+| `enable` | yes |
+| `disable` | yes |
+| `accept` | yes |
+| `refuse` | yes |
+| `key` | yes |
+| `add` | yes |
+| `send` | yes |
+| `run` | yes |
+| `link` | yes |
+| `unlink` | yes |
 
-Generated from the parser of reference 0.1.325. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.525. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

@@ -2,8 +2,8 @@
 id: cli/app/config
 title: "oaap app config"
 audience: [server_admin]
-checked_against: "0.1.325"
-checked_on: 2026-11-20
+checked_against: "0.1.525"
+checked_on: 2026-12-19
 lang: en
 tags: [cli, app]
 ---
@@ -18,7 +18,8 @@ list, set or unset the configuration values of an instance.
 ## Usage
 
 ```sh
-oaap app config [--append] [--tenant INSTANCE_TENANT]
+oaap app config [--append] [--generate]
+                       [--tenant INSTANCE_TENANT]
                        {list,set,unset} name [key] [value]
 ```
 
@@ -31,6 +32,7 @@ oaap app config [--append] [--tenant INSTANCE_TENANT]
 | `key` | -- |
 | `value` | omit with 'set' to be prompted (hidden input) |
 | `--append` | with 'set': append to the current value with ';' instead of replacing it (list-valued keys) |
+| `--generate` | with 'set': let the node produce the value, for a key whose manifest declares `generate:` -- only into an empty key, never replacing (runtime 2.8) |
 | `--tenant INSTANCE_TENANT` | tenant label: read the instance as a NAME inside this tenant (also: <tenant>/<name>) |
 
 ## Actions
@@ -43,4 +45,4 @@ Whether an action needs `sudo` is read from the rule the node enforces, with the
 | `set` | yes |
 | `unset` | yes |
 
-Generated from the parser of reference 0.1.325. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.525. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

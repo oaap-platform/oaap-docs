@@ -2,8 +2,8 @@
 id: cli/user
 title: "oaap user"
 audience: [server_admin]
-checked_against: "0.1.325"
-checked_on: 2026-11-20
+checked_against: "0.1.525"
+checked_on: 2026-12-19
 lang: en
 tags: [cli, user]
 ---
@@ -18,7 +18,7 @@ portal accounts of this node: list, add, delete, password.
 ## Usage
 
 ```sh
-oaap user {list,add,delete,schedule,password,unbind} [username] [password] [options]
+oaap user {list,add,add-batch,delete,schedule,password,unbind} [username] [password] [options]
 ```
 
 ## Arguments
@@ -26,6 +26,13 @@ oaap user {list,add,delete,schedule,password,unbind} [username] [password] [opti
 | Argument | Meaning |
 |---|---|
 | `action` | what to do -- see Actions below |
+| `--prefix PREFIX` | 'add-batch': name before the number (default <tenant>-tn, e.g. kurs1-tn01) |
+| `--from BATCH_FROM` | 'add-batch': first number (default 1) |
+| `--to BATCH_TO` | 'add-batch': last number (at most 200 accounts) |
+| `--ends ENDS` | 'add-batch': the course's end, YYYY-MM-DD (default today + 7 days); the two offsets count from it |
+| `--deactivate-after DEACTIVATE_AFTER` | 'add-batch': lock this long after --ends, e.g. 1d |
+| `--delete-after DELETE_AFTER` | 'add-batch': delete this long after --ends, e.g. 14d |
+| `--handout-file HANDOUT_FILE` | 'add-batch': where the initial passwords go (default <tenant>-teilnehmer-<date>.csv here; never over a file that exists) |
 | `--roles ROLES` | 'add': comma-separated, default 'user'; server_admin is refused at this door |
 | `--groups GROUPS` | 'add': comma-separated visibility groups (RFC-0007) |
 | `--display-name DISPLAY_NAME` | 'add': the name shown in the portal |
@@ -54,9 +61,10 @@ Whether an action needs `sudo` is read from the rule the node enforces, with the
 |---|---|
 | `list` | yes |
 | `add` | yes |
+| `add-batch` | yes |
 | `delete` | yes |
 | `schedule` | yes |
 | `password` | yes |
 | `unbind` | yes |
 
-Generated from the parser of reference 0.1.325. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.525. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

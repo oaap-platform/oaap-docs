@@ -2,8 +2,8 @@
 id: cli/data
 title: "oaap data"
 audience: [server_admin, support]
-checked_against: "0.1.325"
-checked_on: 2026-11-20
+checked_against: "0.1.525"
+checked_on: 2026-12-19
 lang: en
 tags: [cli, data]
 ---
@@ -18,7 +18,7 @@ managed Postgres, type registry and other data-platform services (oaap.data.stor
 ## Usage
 
 ```sh
-oaap data {store,model,twin,timeseries} {status,schemas,create,copy,drop,restore,migrate-twin,close,types,show,register,alias,bindings,readers,add-reader,remove-reader,enable,job} [arg1] [arg2] [options]
+oaap data {store,model,twin,timeseries} {status,schemas,create,copy,drop,restore,migrate-twin,close,types,show,register,alias,bindings,readers,add-reader,remove-reader,clients,add-client,remove-client,erase,erasures,enable,job} [arg1] [arg2] [options]
 ```
 
 ## Arguments
@@ -34,6 +34,17 @@ oaap data {store,model,twin,timeseries} {status,schemas,create,copy,drop,restore
 | `--tenant TENANT` | model types/register: tenant-id (RFC-0031 §4 third origin — the twin browser's CLI stand-in); twin add-reader: the tenant it reads |
 | `--reads READS` | twin add-reader: the type keys it may read, comma-separated (oaap.data.twin 2.14) |
 | `--days DAYS` | twin add-reader: key validity in days (default 90, max 365) |
+| `--writes WRITES` | twin add-client: the type keys it creates objects of and writes its own groups on, comma-separated (RFC-0120 stage 3) |
+| `--models` | twin add-client: it may create types of its tenant (RFC-0120 D8) |
+| `--events` | twin add-client: a client for events only -- webhooks and receivers for granted event types, nothing in the twin (RFC-0127 D14) |
+| `--share-root SHARE_ROOT` | twin add-client: a partner's share (RFC-0145) -- the root object; the client then reads only its subtree |
+| `--share-relations SHARE_RELATIONS` | twin add-client: the relations followed down from --share-root |
+| `--share-groups SHARE_GROUPS` | twin add-client: the groups a share answers (default: all) |
+| `--share-personal SHARE_PERSONAL` | twin add-client: personal attributes a share lets leave, each with a reason: 'key=reason; key2=reason' (RFC-0145 D3; default: none) |
+| `--confirm CONFIRM` | twin erase: the object's title, typed exactly -- without it the preview (RFC-0090 D6) |
+| `--reason REASON` | twin erase: why, 8-200 characters, no names -- the trace keeps it |
+| `--whole` | twin erase: the hull too (object row, title, source keys) |
+| `--close-path CLOSE_PATH` | twin erasures: close the path to an ended share (its webhook id); later erasures no longer reach that copy (RFC-0145 §13 D11) |
 
 ## Actions
 
@@ -57,7 +68,12 @@ Whether an action needs `sudo` is read from the rule the node enforces, with the
 | `readers` | no |
 | `add-reader` | yes |
 | `remove-reader` | yes |
+| `clients` | yes |
+| `add-client` | yes |
+| `remove-client` | yes |
+| `erase` | yes |
+| `erasures` | yes |
 | `enable` | yes |
 | `job` | yes |
 
-Generated from the parser of reference 0.1.325. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.525. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

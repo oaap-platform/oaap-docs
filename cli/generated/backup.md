@@ -2,8 +2,8 @@
 id: cli/backup
 title: "oaap backup"
 audience: [server_admin]
-checked_against: "0.1.325"
-checked_on: 2026-11-20
+checked_against: "0.1.525"
+checked_on: 2026-12-19
 lang: en
 tags: [cli, backup]
 ---
@@ -18,7 +18,7 @@ platform backup: create, schedule, status, exclude or include a tenant.
 ## Usage
 
 ```sh
-oaap backup {create,schedule,exclude,include,status,class,test-instances,tenant,tenant-run} [target] [options]
+oaap backup {create,schedule,exclude,include,status,class,test-instances,tenant,tenant-run,restore-instance} [target] [options]
 ```
 
 ## Arguments
@@ -37,6 +37,9 @@ oaap backup {create,schedule,exclude,include,status,class,test-instances,tenant,
 | `--on` | schedule: arm the timer |
 | `--off` | schedule: disarm it |
 | `--refresh` | schedule: only rewrite what the timer says |
+| `--from FROM_` | restore-instance: the archive (tenant or node) to take it from |
+| `--yes` | restore-instance: do it, not only plan |
+| `--drop-previous` | restore-instance: delete the copy kept from before the last restore |
 
 ## Actions
 
@@ -53,5 +56,6 @@ Whether an action needs `sudo` is read from the rule the node enforces, with the
 | `test-instances` | yes |
 | `tenant` | yes |
 | `tenant-run` | yes |
+| `restore-instance` | yes |
 
-Generated from the parser of reference 0.1.325. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.525. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

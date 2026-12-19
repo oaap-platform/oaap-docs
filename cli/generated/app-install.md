@@ -2,8 +2,8 @@
 id: cli/app/install
 title: "oaap app install"
 audience: [server_admin]
-checked_against: "0.1.325"
-checked_on: 2026-11-20
+checked_against: "0.1.525"
+checked_on: 2026-12-19
 lang: en
 tags: [cli, app]
 ---
@@ -34,7 +34,8 @@ oaap app install package [options]
 | `--tenant TENANT` | tenant label for a NEW instance (default: this node's own). Ignored on a redeploy — an instance never changes tenant |
 | `--bind WORD=TYPE` | resolve a 'contributes'/'consumes' entry the registry could not match on its own (oaap.data.model 0.1 §2.4) — repeatable |
 | `--confirm-administer` | accept an app that asks to ADMINISTER the business authorization of its tenant: it gets a key that can create roles, collections, assignments and mappings for that tenant (oaap.core.authorization 2.10) |
+| `--confirm-docker-socket` | accept an app whose service declares docker_socket: true (the package portainer) -- that container controls Docker on this node; only with the profile 'stacks' (oaap.apps.runtime 2.46, RFC-0122 §8) |
 | `--confirm-tun` | accept an app whose service declares tun: true -- that container gets /dev/net/tun and NET_ADMIN inside its own namespace (oaap.apps.runtime 2.23, RFC-0060) |
 | `--confirm-authorization` | accept a version that REMOVES something it had declared for business authorization (oaap.core.authorization 2.2) |
 
-Generated from the parser of reference 0.1.325. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.525. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

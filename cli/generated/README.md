@@ -2,8 +2,8 @@
 id: cli/generated
 title: "OAAP CLI reference (generated)"
 audience: [server_admin, support]
-checked_against: "0.1.325"
-checked_on: 2026-11-20
+checked_against: "0.1.525"
+checked_on: 2026-12-19
 lang: en
 tags: [cli]
 ---
@@ -11,7 +11,7 @@ tags: [cli]
 
 # OAAP CLI reference (generated)
 
-Every command of reference 0.1.325, generated from the parser by `oaap help --markdown`. Examples, warnings and the reasons behind a command are in the [hand-written CLI reference](../README.md).
+Every command of reference 0.1.525, generated from the parser by `oaap help --markdown`. Examples, warnings and the reasons behind a command are in the [hand-written CLI reference](../README.md).
 
 ## Commands of the wrapper
 
@@ -38,9 +38,11 @@ Every command of reference 0.1.325, generated from the parser by `oaap help --ma
 | [`oaap destination`](destination.md) | yes | named targets an instance may be bound to (oaap.net.destinations 0.1, RFC-0033) |
 | [`oaap disk`](disk.md) | yes | disks and archives as node resources (RFC-0063): list, adopt, forget, open, eject, format, scan, archive add, path add, source list\|remove, grant, revoke, verify |
 | [`oaap edge`](edge.md) | yes | forward hostnames from this edge node to other nodes (RFC-0006) |
+| [`oaap events`](events.md) | yes | events between apps (oaap.events.bus, RFC-0127): list, grant, revoke, resume |
 | [`oaap external`](external.md) | yes | the node's public hostname and TLS, also behind an edge (RFC-0006) |
 | [`oaap files`](files.md) | yes | the byte store of RFC-0034 (Stufe 1, local) |
 | [`oaap fleet`](fleet.md) | yes | the fleet: keys for /fleet/status (RFC-0021), the hub, disclosure, pairing (RFC-0085) |
+| [`oaap gate`](gate.md) | per action | gates -- the way in for other systems (RFC-0135): gates, processes, accesses |
 | [`oaap guard`](guard.md) | yes | secret files: refused at the gateway, looked for in every instance (RFC-0084) |
 | [`oaap help`](help.md) | no | list the commands, or write the CLI reference as Markdown (RFC-0078 stage 0) |
 | [`oaap idp`](idp.md) | yes | identity providers this node manages (RFC-0041 K3) |
@@ -51,6 +53,7 @@ Every command of reference 0.1.325, generated from the parser by `oaap help --ma
 | [`oaap node`](node.md) | per action | this node: profiles (RFC-0011) and host care (oaap.core.host) |
 | [`oaap notify`](notify.md) | yes | recipient lists and notifications (RFC-0080) |
 | [`oaap report`](report.md) | yes | the weekly report (RFC-0083) |
+| [`oaap stacks`](stacks.md) | yes | guest stacks: foreign Compose projects adopted for one tenant, names at the gateway (RFC-0122; profile 'stacks') |
 | [`oaap store`](store.md) | per action | the app store: list apps, manage sources and catalogs |
 | [`oaap tenant`](tenant.md) | per action | accounts and tenants of this node (oaap.core.tenant) |
 | [`oaap user`](user.md) | yes | portal accounts of this node: list, add, delete, password |
@@ -61,6 +64,7 @@ Every command of reference 0.1.325, generated from the parser by `oaap help --ma
 |---|---|---|
 | [`oaap app access`](app-access.md) | yes | a time-boxed access into one instance network (RFC-0044). 'wireguard' needs node profile 'remote-access' and its firewall fence is not measured on a real node yet |
 | [`oaap app address`](app-address.md) | yes | an instance's own public hostname and its aliases (RFC-0009, RFC-0018) |
+| [`oaap app ai-fetchers`](app-ai-fetchers.md) | yes | shut AI fetchers out: robots.txt from the platform and 403 for their User-Agent (gateway 0.2.27) |
 | [`oaap app artifact`](app-artifact.md) | yes | uploaded packages (RFC-0019) |
 | [`oaap app bulk`](app-bulk.md) | yes | update, promote or rebuild everything that is due, one after another, stopping at the first failure |
 | [`oaap app catalog-put`](app-catalog-put.md) | yes | hand the tested package of an instance to the package catalog, not released (RFC-0050 §9) |
@@ -68,7 +72,9 @@ Every command of reference 0.1.325, generated from the parser by `oaap help --ma
 | [`oaap app convert`](app-convert.md) | no | turn a docker-compose file into an OAAP package draft |
 | [`oaap app diagnose`](app-diagnose.md) | yes | the portal's diagnosis window, from the machine (RFC-0038 D2) |
 | [`oaap app endpoint`](app-endpoint.md) | yes | non-HTTP endpoints (RFC-0015) |
+| [`oaap app flows`](app-flows.md) | yes | Node-RED flows in the tenant's Forgejo, test -> production (RFC-0146 §13) |
 | [`oaap app grant`](app-grant.md) | yes | open instance creation grants (RFC-0019) |
+| [`oaap app hardening`](app-hardening.md) | yes | base hardening at the gateway: compression, base headers, refused methods (RFC-0140, gateway 0.2.29) |
 | [`oaap app install`](app-install.md) | yes | install an app package as a new instance, or redeploy an existing one |
 | [`oaap app instance-keys`](app-instance-keys.md) | yes | the platform's keys of each instance (RFC-0062): renew those that expire soon, or clear orphans |
 | [`oaap app link`](app-link.md) | yes | app-to-app links (RFC-0016) |
@@ -76,7 +82,9 @@ Every command of reference 0.1.325, generated from the parser by `oaap help --ma
 | [`oaap app login-required`](app-login-required.md) | yes | every route asks for a login, the package's public ones included (RFC-0092) |
 | [`oaap app logs`](app-logs.md) | yes | show an instance's container log (RFC-0038) |
 | [`oaap app maintenance`](app-maintenance.md) | yes | only administrators pass; everybody else sees a 'back soon' page (RFC-0059) |
+| [`oaap app people`](app-people.md) | yes | who looks after an instance: bind a person of the tenant as observer, caretaker or owner (RFC-0143) |
 | [`oaap app promote`](app-promote.md) | yes | ship the tested artifact to production (RFC-0020) |
+| [`oaap app public`](app-public.md) | yes | open a route the package marks may_be_public without login, or close it again (RFC-0146 §14) |
 | [`oaap app purge`](app-purge.md) | yes | delete data left behind by a removed instance |
 | [`oaap app rebuild`](app-rebuild.md) | yes | build an instance again on a freshly pulled base, falling back to the previous image (RFC-0071) |
 | [`oaap app rehearsal`](app-rehearsal.md) | yes | list, extend or end rehearsals (RFC-0030) |
@@ -85,8 +93,12 @@ Every command of reference 0.1.325, generated from the parser by `oaap help --ma
 | [`oaap app rename`](app-rename.md) | yes | give an instance a different name (RFC-0026) |
 | [`oaap app resources`](app-resources.md) | yes | show or set memory, CPU and process limits of an instance (RFC-0046) |
 | [`oaap app restart`](app-restart.md) | yes | recreate an instance's containers (RFC-0038 D4) |
+| [`oaap app rights`](app-rights.md) | yes | twin and event types the tenant grants per instance (manifest 0.28 instance_rights, runtime 2.47) |
+| [`oaap app site-check`](app-site-check.md) | yes | the weekly site check of a production instance: Sicherheit, Auffindbarkeit, Tempo, read from outside (RFC-0141) |
+| [`oaap app site-watch`](app-site-watch.md) | yes | notifications about a public web site: Google absent for 14 days, people's 404 rising (I-81) |
 | [`oaap app standby`](app-standby.md) | yes | put an instance to sleep: containers stopped, data kept, stays asleep over update and reboot (RFC-0059) |
 | [`oaap app standby-after`](app-standby-after.md) | yes | let an unused instance go to sleep by itself after N minutes, or 'off' (RFC-0059 stage 3) |
+| [`oaap app targets`](app-targets.md) | yes | the outward targets an instance names (scheme, host, port), read now (RFC-0146 §14, D5) |
 | [`oaap app throttle`](app-throttle.md) | yes | request limit per client address of an instance (RFC-0010) |
 | [`oaap app tile`](app-tile.md) | yes | whether an instance shows a tile in the launchpad |
 | [`oaap app token`](app-token.md) | yes | deploy tokens of an instance: create, list, revoke |
@@ -108,11 +120,13 @@ Called by update, install, the portal or a timer; listed so they can be recognis
 | [`oaap app migrate-care-url`](app-migrate-care-url.md) | the care door listener and OAAP_CARE_URL for every instance (0.1.223, RFC-0069 stage 3) |
 | [`oaap app migrate-connect`](app-migrate-connect.md) | prepare the tunnel's directories and route (called by update) |
 | [`oaap app migrate-guard`](app-migrate-guard.md) | the secret-file guard into old instance sites (RFC-0084, called by update) |
+| [`oaap app migrate-hardening`](app-migrate-hardening.md) | compression and refused methods into old instance sites (RFC-0140, called by update) |
 | [`oaap app migrate-identity-headers`](app-migrate-identity-headers.md) | carry RFC-0040's identity headers into sites written before 0.1.107 |
 | [`oaap app migrate-idp-dir`](app-migrate-idp-dir.md) | prepare the 0600 directory the identity service mounts for provider secrets (RFC-0041) |
 | [`oaap app migrate-instance-dirs`](app-migrate-instance-dirs.md) | move instance data under its tenant (RFC-0026) |
 | [`oaap app migrate-instance-keys`](app-migrate-instance-keys.md) | retire keys, principals and authorization records of instances that no longer exist (RFC-0062 D4) |
 | [`oaap app migrate-networks`](app-migrate-networks.md) | isolate app networks + reconnect the gateway (RFC-0016) |
+| [`oaap app migrate-origin`](app-migrate-origin.md) | recorded addresses follow our repositories (RFC-0148) |
 | [`oaap app migrate-place-assets`](app-migrate-place-assets.md) | write every tenant logo where the gateway serves it (RFC-0042 T3) |
 | [`oaap app migrate-platform-routes`](app-migrate-platform-routes.md) | reserve /platform/* on instance sites written before 0.1.199 (RFC-0061) |
 | [`oaap app migrate-retained`](app-migrate-retained.md) | drop 'left behind' notes about data an installed instance is using |
@@ -125,4 +139,3 @@ Called by update, install, the portal or a timer; listed so they can be recognis
 | [`oaap app restore-instances`](app-restore-instances.md) | bring instances back after a restore (called by install) |
 | [`oaap app scrub-access-log`](app-scrub-access-log.md) | filter access-log lines written before 0.1.103 (once per node) |
 | [`oaap app state-index`](app-state-index.md) | write container state facts where the portal can read them (RFC-0038 D1) |
-| [`oaap app support-cleanup-note`](app-support-cleanup-note.md) | name the accounts still holding both 'partner' and 'support' (RFC-0039) |

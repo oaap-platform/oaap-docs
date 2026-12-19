@@ -2,8 +2,8 @@
 id: cli/app/address
 title: "oaap app address"
 audience: [server_admin]
-checked_against: "0.1.325"
-checked_on: 2026-11-20
+checked_against: "0.1.525"
+checked_on: 2026-12-19
 lang: en
 tags: [cli, app]
 ---
@@ -19,8 +19,8 @@ an instance's own public hostname and its aliases (RFC-0009, RFC-0018).
 
 ```sh
 oaap app address [--tenant INSTANCE_TENANT]
-                        {show,set,remove,alias-add,alias-remove} name
-                        [hostname]
+                        {show,set,remove,alias-add,alias-remove,aliases,domain-hide,domain-show}
+                        name [hostname]
 ```
 
 ## Arguments
@@ -29,7 +29,7 @@ oaap app address [--tenant INSTANCE_TENANT]
 |---|---|
 | `action` | what to do -- see Actions below |
 | `name` | -- |
-| `hostname` | public hostname of its own, e.g. hub.example.org; with alias-add/alias-remove, the alias name |
+| `hostname` | public hostname of its own, e.g. hub.example.org; with alias-add/alias-remove, the alias name; with aliases, serve\|redirect (RFC-0140 stage 3) |
 | `--tenant INSTANCE_TENANT` | tenant label: read the instance as a NAME inside this tenant (also: <tenant>/<name>) |
 
 ## Actions
@@ -43,5 +43,8 @@ Whether an action needs `sudo` is read from the rule the node enforces, with the
 | `remove` | yes |
 | `alias-add` | yes |
 | `alias-remove` | yes |
+| `aliases` | yes |
+| `domain-hide` | yes |
+| `domain-show` | yes |
 
-Generated from the parser of reference 0.1.325. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.525. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

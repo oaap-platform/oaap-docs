@@ -2,8 +2,8 @@
 id: cli/destination
 title: "oaap destination"
 audience: [server_admin]
-checked_against: "0.1.325"
-checked_on: 2026-11-20
+checked_against: "0.1.525"
+checked_on: 2026-12-19
 lang: en
 tags: [cli, destination]
 ---
@@ -18,7 +18,7 @@ named targets an instance may be bound to (oaap.net.destinations 0.1, RFC-0033).
 ## Usage
 
 ```sh
-oaap destination {list,show,add,remove,set-secret,bind,unbind,bindings,ca,check} [name] [second] [options]
+oaap destination {list,show,add,remove,set-secret,bind,unbind,bindings,ca,check,couple,recouple} [name] [second] [options]
 ```
 
 ## Arguments
@@ -40,6 +40,7 @@ oaap destination {list,show,add,remove,set-secret,bind,unbind,bindings,ca,check}
 | `--sample SAMPLE` | ca: print a one-hour certificate of the tenant's CA for this user name, to make the target's mapping rule from (no key) |
 | `--check-path CHECK_PATH` | principal_propagation (add, check): the chain test's GET path below the target, "" for none (default for SAP name rules: /sap/bc/ui2/start_up; RFC-0096) |
 | `--propagate` | bind: grant that the app's calls carry the signed-in person (RFC-0066) |
+| `--path PATH` | couple: a path below the ticket's address the destination points at (RFC-0136 §15), e.g. /twin/v1 |
 | `--user USER` | basic: the user name |
 | `--header HEADER` | header: the header name |
 | `--secret-stdin` | read the secret from standard input (else: hidden prompt) |
@@ -62,5 +63,7 @@ Whether an action needs `sudo` is read from the rule the node enforces, with the
 | `bindings` | yes |
 | `ca` | yes |
 | `check` | yes |
+| `couple` | yes |
+| `recouple` | yes |
 
-Generated from the parser of reference 0.1.325. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.525. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

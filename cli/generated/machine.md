@@ -2,8 +2,8 @@
 id: cli/machine
 title: "oaap machine"
 audience: [server_admin]
-checked_against: "0.1.325"
-checked_on: 2026-11-20
+checked_against: "0.1.525"
+checked_on: 2026-12-19
 lang: en
 tags: [cli, machine]
 ---
@@ -19,8 +19,8 @@ machine principals (RFC-0027) -- accounts that authenticate by key, never by pas
 
 ```sh
 oaap machine [--roles ROLES] [--groups GROUPS] [--tenant TENANT]
-                    [--title TITLE]
-                    {add,list} [name]
+                    [--title TITLE] [--set SET] [--clear]
+                    {add,list,propagate} [name]
 ```
 
 ## Arguments
@@ -33,6 +33,8 @@ oaap machine [--roles ROLES] [--groups GROUPS] [--tenant TENANT]
 | `--groups GROUPS` | comma-separated visibility groups (RFC-0007) |
 | `--tenant TENANT` | tenant label or id; default is this node's default tenant |
 | `--title TITLE` | display name |
+| `--set SET` | propagate: claim=value an agent carries to a propagation destination, e.g. sap_user=OAAP_SPZ_AN (repeatable; replaces what was set) -- RFC-0134 |
+| `--clear` | propagate: remove every fixed claim |
 
 ## Actions
 
@@ -42,5 +44,6 @@ Whether an action needs `sudo` is read from the rule the node enforces, with the
 |---|---|
 | `add` | yes |
 | `list` | yes |
+| `propagate` | yes |
 
-Generated from the parser of reference 0.1.325. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.525. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

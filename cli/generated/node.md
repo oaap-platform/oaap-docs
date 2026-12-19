@@ -2,8 +2,8 @@
 id: cli/node
 title: "oaap node"
 audience: [server_admin, support]
-checked_against: "0.1.325"
-checked_on: 2026-11-20
+checked_against: "0.1.525"
+checked_on: 2026-12-19
 lang: en
 tags: [cli, node]
 ---
@@ -18,10 +18,7 @@ this node: profiles (RFC-0011) and host care (oaap.core.host).
 ## Usage
 
 ```sh
-oaap node [--reason CARE_REASON] [--until CARE_UNTIL]
-                 [--critical] [--read]
-                 {show,add-profile,remove-profile,care,alias,place,tags}
-                 [profile] [rest ...]
+oaap node {show,add-profile,remove-profile,care,alias,place,tags} [profile] [rest] [options]
 ```
 
 ## Arguments
@@ -35,6 +32,14 @@ oaap node [--reason CARE_REASON] [--until CARE_UNTIL]
 | `--until CARE_UNTIL` | for care protect: the last day (YYYY-MM-DD, default 7 days) |
 | `--critical` | for care reboot at: urgency critical (overrides protections) |
 | `--read` | for care advisories \| images: read now, not only when due |
+| `--dry-run` | for care space: say what would go, remove nothing (RFC-0128) |
+| `--class SPACE_CLASS` | for care space: the classes, default A,B,C (RFC-0128) |
+| `--nightly` | -- |
+| `--docker` | for care upgrade: Docker's packages too (RFC-0139) |
+| `--status` | for care upgrade: the last run (RFC-0139) |
+| `--in-unit` | -- |
+| `--by UPGRADE_BY` | -- |
+| `--cause UPGRADE_CAUSE` | -- |
 
 ## Actions
 
@@ -50,4 +55,4 @@ Whether an action needs `sudo` is read from the rule the node enforces, with the
 | `place` | yes |
 | `tags` | yes |
 
-Generated from the parser of reference 0.1.325. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.525. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
