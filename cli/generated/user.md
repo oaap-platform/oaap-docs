@@ -2,7 +2,7 @@
 id: cli/user
 title: "oaap user"
 audience: [server_admin]
-checked_against: "0.1.525"
+checked_against: "0.1.526"
 checked_on: 2026-12-19
 lang: en
 tags: [cli, user]
@@ -11,14 +11,14 @@ tags: [cli, user]
 
 # `oaap user`
 
-portal accounts of this node: list, add, delete, password.
+portal accounts of this node: list, add, delete, password; lock/unlock/delete a selection.
 
 **Root:** needs `sudo`.
 
 ## Usage
 
 ```sh
-oaap user {list,add,add-batch,delete,schedule,password,unbind} [username] [password] [options]
+oaap user {list,add,add-batch,delete,lock,unlock,schedule,password,unbind} [username] [password] [options]
 ```
 
 ## Arguments
@@ -26,7 +26,7 @@ oaap user {list,add,add-batch,delete,schedule,password,unbind} [username] [passw
 | Argument | Meaning |
 |---|---|
 | `action` | what to do -- see Actions below |
-| `--prefix PREFIX` | 'add-batch': name before the number (default <tenant>-tn, e.g. kurs1-tn01) |
+| `--prefix PREFIX` | 'add-batch': name before the number (default <tenant>-tn, e.g. kurs1-tn01). 'lock'/'unlock'/'delete' a selection: user names starting so |
 | `--from BATCH_FROM` | 'add-batch': first number (default 1) |
 | `--to BATCH_TO` | 'add-batch': last number (at most 200 accounts) |
 | `--ends ENDS` | 'add-batch': the course's end, YYYY-MM-DD (default today + 7 days); the two offsets count from it |
@@ -36,10 +36,10 @@ oaap user {list,add,add-batch,delete,schedule,password,unbind} [username] [passw
 | `--roles ROLES` | 'add': comma-separated, default 'user'; server_admin is refused at this door |
 | `--groups GROUPS` | 'add': comma-separated visibility groups (RFC-0007) |
 | `--display-name DISPLAY_NAME` | 'add': the name shown in the portal |
-| `--tenant TENANT` | 'add': tenant label or id; default is this node's default tenant. 'list': only this tenant (I-55) |
-| `--search SEARCH` | 'list': part of user name, display name or e-mail |
+| `--tenant TENANT` | 'add': tenant label or id; default is this node's default tenant. 'list': only this tenant (I-55). 'lock'/'unlock'/'delete' a selection: required |
+| `--search SEARCH` | 'list' and a selection: part of user name, display name or e-mail |
 | `--state STATE` | 'list': active, inactive, scheduled, inbox (no role) or password (must change it) (one of ``, `active`, `inactive`, `scheduled`, `inbox`, `password`) |
-| `--role ROLE` | 'list': only users holding this role |
+| `--role ROLE` | 'list' and a selection: only users holding this role |
 | `--kind KIND` | 'list': people or machines (one of ``, `human`, `machine`) |
 | `--password-file PASSWORD_FILE` | 'add': read the initial password from this file |
 | `--generate` | 'add': make a password and print it ONCE |
@@ -48,7 +48,7 @@ oaap user {list,add,add-batch,delete,schedule,password,unbind} [username] [passw
 | `--delete-at DELETE_AT` | 'add'/'schedule': date on which the user is deleted (only when nothing of theirs is left); '' clears |
 | `--reason REASON` | 'add'/'schedule': why the dates exist, e.g. 'cohort kurs-2026-10' |
 | `--clear` | 'schedule': remove both dates |
-| `--yes` | 'delete': do not ask for the username again |
+| `--yes` | 'delete': do not ask for the username again. 'lock'/'unlock'/'delete' a selection: act -- without it only a preview |
 | `--keep-active` | 'unbind' only: break the binding without deactivating the account (repairing a binding rather than revoking access) |
 | `username` | -- |
 | `password` | omit to be prompted (hidden input) -- 'password' action only |
@@ -63,8 +63,10 @@ Whether an action needs `sudo` is read from the rule the node enforces, with the
 | `add` | yes |
 | `add-batch` | yes |
 | `delete` | yes |
+| `lock` | yes |
+| `unlock` | yes |
 | `schedule` | yes |
 | `password` | yes |
 | `unbind` | yes |
 
-Generated from the parser of reference 0.1.525. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.526. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

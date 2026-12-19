@@ -2,7 +2,7 @@
 id: cli/generated
 title: "OAAP CLI reference (generated)"
 audience: [server_admin, support]
-checked_against: "0.1.525"
+checked_against: "0.1.526"
 checked_on: 2026-12-19
 lang: en
 tags: [cli]
@@ -11,7 +11,7 @@ tags: [cli]
 
 # OAAP CLI reference (generated)
 
-Every command of reference 0.1.525, generated from the parser by `oaap help --markdown`. Examples, warnings and the reasons behind a command are in the [hand-written CLI reference](../README.md).
+Every command of reference 0.1.526, generated from the parser by `oaap help --markdown`. Examples, warnings and the reasons behind a command are in the [hand-written CLI reference](../README.md).
 
 ## Commands of the wrapper
 
@@ -56,7 +56,7 @@ Every command of reference 0.1.525, generated from the parser by `oaap help --ma
 | [`oaap stacks`](stacks.md) | yes | guest stacks: foreign Compose projects adopted for one tenant, names at the gateway (RFC-0122; profile 'stacks') |
 | [`oaap store`](store.md) | per action | the app store: list apps, manage sources and catalogs |
 | [`oaap tenant`](tenant.md) | per action | accounts and tenants of this node (oaap.core.tenant) |
-| [`oaap user`](user.md) | yes | portal accounts of this node: list, add, delete, password |
+| [`oaap user`](user.md) | yes | portal accounts of this node: list, add, delete, password; lock/unlock/delete a selection |
 
 ## Instances and apps (`oaap app ...`)
 

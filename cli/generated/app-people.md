@@ -2,7 +2,7 @@
 id: cli/app/people
 title: "oaap app people"
 audience: [server_admin]
-checked_against: "0.1.525"
+checked_against: "0.1.526"
 checked_on: 2026-12-19
 lang: en
 tags: [cli, app]
@@ -34,4 +34,4 @@ oaap app people [--tenant INSTANCE_TENANT]
 | `switch` | for notify: the person hears the type by mail, or not (one of `on`, `off`) |
 | `--tenant INSTANCE_TENANT` | tenant label: read the instance as a NAME inside this tenant (also: <tenant>/<name>) |
 
-Generated from the parser of reference 0.1.525. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.526. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

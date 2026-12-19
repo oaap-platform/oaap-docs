@@ -2,7 +2,7 @@
 id: cli/stacks
 title: "oaap stacks"
 audience: [server_admin]
-checked_against: "0.1.525"
+checked_against: "0.1.526"
 checked_on: 2026-12-19
 lang: en
 tags: [cli, stacks]
@@ -74,4 +74,4 @@ Whether an action needs `sudo` is read from the rule the node enforces, with the
 | `npm` | yes |
 | `access` | yes |
 
-Generated from the parser of reference 0.1.525. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.526. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
