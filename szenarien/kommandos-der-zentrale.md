@@ -3,10 +3,10 @@ id: szenario/kommandos-der-zentrale
 title: "Kommandos der Zentrale — Ping, Sicherung, Neustartplan und Service für Mandanten-Besitzer"
 audience: [server_admin, tenant_admin, support]
 applies_from: "0.1.527"
-checked_against: "0.1.527"
+checked_against: "0.1.528"
 checked_on: 2026-12-20
 lang: de
-tags: [flotte, kommandos, zentrale, fleet, command, sicherung, neustart, serviceportal]
+tags: [flotte, kommandos, zentrale, fleet, command, sicherung, neustart, serviceportal, nachricht, command.failed]
 ---
 # Kommandos der Zentrale
 
@@ -132,6 +132,27 @@ Kommandozeile: `sudo oaap fleet command accept instance.restart --tenant
 | erledigt / fehlgeschlagen | das Ergebnis, mit Text |
 | abgelehnt | der Knoten hat es geprüft und nicht ausgeführt, mit Grund |
 | keine Antwort | bis zum Ablauf (15 Minuten) kam nichts zurück — das ist **keine** Ablehnung |
+
+## Nachricht bei Misserfolg (ab 0.1.528)
+
+Bei den Ständen **abgelehnt**, **fehlgeschlagen** und **keine Antwort** verschickt
+die Zentrale eine Mail mit dem Betreff „Kommando ohne Erfolg: …“
+(Nachrichtentyp `command.failed`, Kategorie Betrieb). Bei **erledigt** und
+**angenommen** kommt keine Mail.
+
+- **Kommando eines Mandanten-Besitzers:** Die Mail geht an den Verteiler
+  dieses Mandanten der Zentrale, also an seine Mandanten-Admins und damit
+  auch an den Absender.
+- **Kommando des Server-Admins:** Die Mail geht an den Verteiler des Knotens
+  (Serverbesitzer).
+- **Mandant inzwischen gelöscht:** Dann bekommt der Verteiler des Knotens
+  die Mail.
+
+Die Mail nennt Verb, Ziel, Knoten, Antwort mit Grund, Absender, Zeitpunkt
+und Kennung. Der Link führt zur Seite **Flotte**. Wer die Mail bekommt und ob
+sie sofort oder nur im Wochenbericht kommt, steht im Portal unter
+**Nachrichten → Verteiler**. Dort lässt sich der Typ wie jeder andere einem
+Verteiler zuordnen.
 
 ## Wenn es klemmt
 
