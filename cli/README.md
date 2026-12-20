@@ -481,6 +481,41 @@ sudo oaap fleet key list
 sudo oaap fleet key revoke fleetview@verwaltungsknoten
 ```
 
+### `sudo oaap fleet command …` — Kommandos der Zentrale (RFC-0089)
+
+Die Zentrale schickt einem gekoppelten Knoten benannte Verben (`ping`,
+`status.send`, `backup.run`, `reboot.plan`, `reboot.cancel`,
+`backup.tenant`, `instance.restart|standby|wake`) — keine Shell. Der Knoten
+nimmt nur an, was sein Server-Admin freischaltet; voreingestellt `ping`
+und `status.send`. Alles geht auch im Portal unter *Flotte → Kommandos*,
+Schritt für Schritt in [Kommandos der Zentrale](../szenarien/kommandos-der-zentrale.md).
+
+Am Knoten:
+
+```sh
+sudo oaap fleet command enable            # einschalten (Geheimnis, Broker-Sitzung)
+sudo oaap fleet command key               # Schlüsseltext für die Zentrale (ein Geheimnis)
+sudo oaap fleet command accept backup.run # ein Verb annehmen; refuse nimmt es zurück
+sudo oaap fleet command accept instance.restart --tenant kunde   # für den Besitzer von „kunde“
+sudo oaap fleet command show              # was angenommen ist, letzte Kommandos
+sudo oaap fleet command disable           # aus; der Schlüssel der Zentrale gilt nicht mehr
+```
+
+An der Zentrale:
+
+```sh
+sudo oaap fleet command add               # Schlüsseltext einfügen, dann Strg-D
+sudo oaap fleet command send oaap-test ping --wait 120
+sudo oaap fleet command send oaap-test reboot.plan --at '2026-12-24 03:00' --reason "Kernel-Update"
+sudo oaap fleet command send oaap-test instance.restart --instance kunde-wiki --scope tenant:kunde
+sudo oaap fleet command list [<knoten>]   # gesendet, mit Stand; „keine Antwort“ ist keine Ablehnung
+sudo oaap fleet command link oaap-test --tenant kunde --for kunde   # Besitzer-Verknüpfung (unlink löst)
+sudo oaap fleet command remove oaap-test  # Schlüssel vergessen, Verknüpfungen mit
+```
+
+Ein Neustart per Kommando ist immer ein **Plan**, mindestens 24 Stunden
+voraus. Kommandos laufen bis zu 15 Minuten (`--ttl`, höchstens 24 h).
+
 ---
 
 ## Diagnose

@@ -2,8 +2,8 @@
 id: cli/app/catalog-put
 title: "oaap app catalog-put"
 audience: [server_admin]
-checked_against: "0.1.526"
-checked_on: 2026-12-19
+checked_against: "0.1.527"
+checked_on: 2026-12-20
 lang: en
 tags: [cli, app]
 ---
@@ -32,4 +32,4 @@ oaap app catalog-put [--catalog CATALOG] [--wait WAIT]
 | `--wait WAIT` | seconds to wait for the catalog's answer (default `30`) |
 | `--tenant INSTANCE_TENANT` | tenant label: read the instance as a NAME inside this tenant (also: <tenant>/<name>) |
 
-Generated from the parser of reference 0.1.526. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.527. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

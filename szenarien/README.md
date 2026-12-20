@@ -48,6 +48,9 @@ Handgriffen und den Stellen, an denen etwas schiefgehen kann.
 - [Einen Knoten mit der Zentrale koppeln — per Kopplungsdatei](knoten-koppeln.md)
   — Datei an der Zentrale erzeugen, am Knoten prüfen und koppeln, Eingang per
   Angebot, entfernen und entkoppeln, Fehlerbilder (RFC-0085 §17)
+- [Kommandos der Zentrale — Ping, Sicherung, Neustartplan, Service für Mandanten-Besitzer](kommandos-der-zentrale.md)
+  — einschalten, Schlüssel einmal zeigen und tragen, Verben annehmen,
+  Mandanten-Besitzer freigeben und verknüpfen, aufräumen (RFC-0089)
 - [Einen lokalen Dienst über die Plattform freigeben (wie ngrok)](lokalen-dienst-freigeben.md)
   — vom Laptop mit `oaap-expose.py` ohne eigenen Knoten, oder über einen
   inneren Knoten; Anmeldung, `--public`, beenden, Grenzen (RFC-0033)

@@ -1,0 +1,148 @@
+---
+id: szenario/kommandos-der-zentrale
+title: "Kommandos der Zentrale — Ping, Sicherung, Neustartplan und Service für Mandanten-Besitzer"
+audience: [server_admin, tenant_admin, support]
+applies_from: "0.1.527"
+checked_against: "0.1.527"
+checked_on: 2026-12-20
+lang: de
+tags: [flotte, kommandos, zentrale, fleet, command, sicherung, neustart, serviceportal]
+---
+# Kommandos der Zentrale
+
+> Geschrieben gegen Referenz **0.1.527** (2026-12-20), ohne Broker getestet.
+> Der Weg über die Karte (Einschalten, Schlüssel zeigen, einfügen) ist auf
+> dem echten Weg **noch nicht gemessen**. Der Weg per Kommandozeile und
+> die Verben sind seit 05.12. gemessen (RFC-0089 §7–§10).
+
+Eine Zentrale (RFC-0085) bekommt von ihren Knoten Gesundheitsdaten. Auf
+demselben Weg kann sie einem Knoten **Kommandos** schicken: Ping, Status
+jetzt senden, Sicherung jetzt, einen Neustart **planen** oder absagen,
+einen Mandanten sichern, eine Instanz neu starten, schlafen legen oder
+aufwecken. Es gibt nur diese benannten Verben, keine Shell und keine
+freien Befehle (RFC-0089).
+
+Die Grundregel: **Die Zentrale entscheidet, was sie fragt. Der Knoten
+entscheidet, was er tut.** Ein Knoten nimmt nach dem Einschalten nur
+„Ping“ und „Status jetzt senden“ an; alles Weitere schaltet sein
+Server-Admin einzeln frei.
+
+## Voraussetzung
+
+- Der Knoten ist mit der Zentrale gekoppelt
+  ([Einen Knoten koppeln](knoten-koppeln.md)) und meldet sich dort.
+- Sie sind Server-Admin am Knoten und an der Zentrale. Mandanten-Besitzer
+  brauchen nur ihren Mandanten-Admin auf der Zentrale (Schritt 5).
+
+## 1. Am Knoten: Kommandos einschalten
+
+Im Portal des Knotens: **Flotte → Karte „Kommandos“ → „Kommandos
+einschalten“**.
+
+Der Knoten erzeugt ein Geheimnis, das nur er und später die Zentrale
+kennen, und meldet sich beim Broker an, damit kein Kommando verloren geht.
+
+Kommandozeile: `sudo oaap fleet command enable`
+
+## 2. Am Knoten: den Schlüssel einmal zeigen
+
+**„Schlüssel für die Zentrale zeigen“** → nach der Rückfrage steht oben
+die Karte „Kommandoschlüssel dieses Knotens“ mit einem Text, der mit
+`OAAP-CMD1.` beginnt.
+
+- Er erscheint **nur dieses eine Mal** und nur für Sie. Laden Sie die
+  Seite neu, ist er weg; dann einfach noch einmal zeigen lassen.
+- Der Schlüssel ist ein Geheimnis: Wer ihn hat, kann diesem Knoten im
+  Namen der Zentrale Kommandos schicken, aber nur die, die der Knoten
+  annimmt. Weitergabe nur an die Person, die die Zentrale verwaltet, in
+  einem Kanal, den nur Sie beide lesen.
+
+Kommandozeile: `sudo oaap fleet command key`
+
+## 3. An der Zentrale: den Schlüssel einfügen
+
+Im Portal der Zentrale: **Flotte → „Kommandos“ → „Schlüssel eines Knotens
+hinzufügen“**, den Text einfügen, **„Hinzufügen“**. Zeilenumbrüche beim
+Kopieren stören nicht.
+
+Danach steht der Knoten unter „An Knoten senden“, mit der Spalte „nimmt
+an“. Probe: **„Ping“** in seiner Zeile. Die Antwort steht nach etwa einer
+Minute unter „Zuletzt gesendet“ (der Knoten holt Kommandos bei seinem
+minütlichen Lauf ab; über einen Eingang etwas länger).
+
+Kommandozeile: `sudo oaap fleet command add` (Text einfügen, dann Strg-D),
+dann `sudo oaap fleet command send <knoten> ping --wait 120`.
+
+## 4. Am Knoten: weitere Verben annehmen
+
+**„Kommandos“ → „Annehmen oder ablehnen“** → je Verb **„annehmen“** oder
+**„nicht mehr annehmen“**. Die Zentrale zeigt nur Knöpfe für Verben, die
+der Knoten annimmt; den Rest nennt sie „Nicht angenommen: … — freischalten
+kann nur der Knoten selbst“.
+
+- **Neustart planen** ist immer ein Plan, mindestens 24 Stunden voraus,
+  angekündigt wie ein Plan von Hand; der Schutz einer Instanz gilt.
+- **Sicherung jetzt** und **Mandant sichern** antworten zuerst
+  „angenommen“; das Ergebnis folgt in derselben Zeile.
+
+Kommandozeile: `sudo oaap fleet command accept backup.run`
+
+## 5. Service für Mandanten-Besitzer
+
+Ein Mandanten-Admin **auf der Zentrale** kann für einen verknüpften
+Mandanten auf einem Knoten selbst „Mandant sichern“ und die Instanzbefehle
+auslösen, immer nur innerhalb dieses Mandanten.
+
+1. **Am Knoten** gibt der Server-Admin frei: „Für Mandanten-Besitzer
+   freigegeben“ → Mandant und Kommando wählen → **„freigeben“**. Es läuft
+   nur, was oben auch angenommen ist (sonst steht „(oben nicht
+   angenommen)“ daneben).
+2. **An der Zentrale** verknüpft der Server-Admin: „Mandanten-Besitzer auf
+   dieser Zentrale“ → **Neu verknüpfen:** Mandant hier, Knoten, Mandant
+   dort (Kürzel) → **„Verknüpfen“**.
+3. Der Mandanten-Admin sieht auf der Zentrale unter **Flotte** die Karte
+   **„Service auf anderen Knoten“** mit den freigegebenen Knöpfen und nur
+   seinen eigenen Kommandos. Jede Antwort steht auch im Protokoll seines
+   Mandanten auf der Zentrale.
+
+Kommandozeile: `sudo oaap fleet command accept instance.restart --tenant
+<kürzel>` am Knoten, `sudo oaap fleet command link <knoten> --tenant
+<kürzel dort> --for <mandant hier>` an der Zentrale.
+
+## Aufräumen
+
+- **Schlüssel entfernen** (an der Zentrale, je Knoten): Die Zentrale
+  vergisst den Schlüssel; Verknüpfungen zu diesem Knoten werden mit
+  gelöst. Kommandozeile: `sudo oaap fleet command remove <knoten>`.
+- **Kommandos ausschalten** (am Knoten): Das Geheimnis ist weg, der
+  Schlüssel der Zentrale gilt nicht mehr, auch nach erneutem Einschalten
+  nicht. So tauschen Sie einen Schlüssel, der in falsche Hände geraten
+  ist: ausschalten, einschalten, neuen Schlüssel tragen.
+- Wird ein Mandant gelöscht, räumt die Plattform binnen einer Minute auf:
+  seine Verknüpfungen an der Zentrale und seine Freigaben am Knoten.
+  **Nach einem Umbenennen** am Knoten gilt das ebenso für das alte Kürzel:
+  Freigabe und Verknüpfung mit dem neuen Kürzel neu anlegen.
+
+## Was die Zustände heißen
+
+| Stand | heißt |
+|---|---|
+| wartet | gesendet, noch keine Antwort, noch nicht abgelaufen |
+| angenommen | der Knoten arbeitet; das Ergebnis folgt |
+| erledigt / fehlgeschlagen | das Ergebnis, mit Text |
+| abgelehnt | der Knoten hat es geprüft und nicht ausgeführt, mit Grund |
+| keine Antwort | bis zum Ablauf (15 Minuten) kam nichts zurück — das ist **keine** Ablehnung |
+
+## Wenn es klemmt
+
+- **„keine Antwort“:** Meldet sich der Knoten überhaupt (Spalte
+  „zuletzt gesehen“)? Waren die Kommandos am Knoten an, als gesendet
+  wurde?
+- **„Signatur stimmt nicht“:** Der Schlüssel an der Zentrale ist alt (der
+  Knoten wurde aus- und wieder eingeschaltet). Neu zeigen und einfügen; er
+  ersetzt den alten.
+- **„… ist für diesen Mandanten hier nicht freigegeben“:** Schritt 5.1 am
+  Knoten fehlt.
+
+Siehe auch: RFC-0089 (`oaap-spec/rfcs/RFC-0089-fleet-commands.md`),
+[CLI-Referenz](../cli/README.md#betrieb-backup-benutzer-flotte).

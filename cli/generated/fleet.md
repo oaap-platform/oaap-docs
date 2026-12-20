@@ -2,8 +2,8 @@
 id: cli/fleet
 title: "oaap fleet"
 audience: [server_admin]
-checked_against: "0.1.526"
-checked_on: 2026-12-19
+checked_against: "0.1.527"
+checked_on: 2026-12-20
 lang: en
 tags: [cli, fleet]
 ---
@@ -41,7 +41,7 @@ oaap fleet {key,hub,disclose,pair,command} {issue,list,revoke,show,twin,count,ps
 | `--classes CLASSES` | for 'pair apply\|classes': what this node sends, e.g. alive,metrics,status,events (alive always) |
 | `--out OUT` | for 'pair code': write the code to this file (0600) |
 | `--tenant TENANT` | for 'disclose': set this tenant's level instead of the node's ceiling (RFC-0087 §4); for 'command send <node> backup.tenant': the tenant's label on that node |
-| `label` | who watches, e.g. fleetview@oaap-demo; for 'hub twin' the tenant whose twin the fleet writes (default oaap-ops) |
+| `label` | who watches, e.g. fleetview@oaap-demo; for 'hub twin' the tenant whose twin the fleet writes (default oaap-ops); for 'command send\|remove\|link\|unlink' the node |
 | `extra` | for 'command send <node> <verb>': the verb |
 
 ## Actions
@@ -77,4 +77,4 @@ Whether an action needs `sudo` is read from the rule the node enforces, with the
 | `link` | yes |
 | `unlink` | yes |
 
-Generated from the parser of reference 0.1.526. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.527. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

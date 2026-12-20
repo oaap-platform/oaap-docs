@@ -2,8 +2,8 @@
 id: cli/app/migrate-networks
 title: "oaap app migrate-networks"
 audience: [server_admin]
-checked_against: "0.1.526"
-checked_on: 2026-12-19
+checked_against: "0.1.527"
+checked_on: 2026-12-20
 lang: en
 tags: [cli, app, internal]
 ---
@@ -23,4 +23,4 @@ Internal: called by the platform itself (update, install, the portal or a timer)
 oaap app migrate-networks
 ```
 
-Generated from the parser of reference 0.1.526. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.527. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
