@@ -127,6 +127,18 @@ ${OAAP_KEY}"` – Werkzeuge `fleet_service_list` und `fleet_service_send`.
 Es geht nur, was auch die Karte zeigt; der Server-Admin bekommt hier eine
 Absage und nimmt Seite oder Kommandozeile.
 
+**Im Chat der Plattform, ohne Schlüssel (ab 0.1.533):** Hat der Mandant auf
+der Zentrale ein MCP-Gateway und ist er mit mindestens einem Knoten
+verknüpft, nennt die Plattform dem Gateway von selbst den Server
+**`fleet-service`**. Einmal einrichten im MCP-Gateway (Seite **Server** →
+`fleet-service`): im **Katalog** `fleet_service_list` und
+`fleet_service_send` mit **„In Sicht legen“** in die Sicht des Chats legen.
+Danach fragt der Mandanten-Admin im Chat zum Beispiel „Starte auf
+<knoten> die Instanz <instanz> neu“; der Chat zeigt vorher eine
+Bestätigung. Es zählt seine Anmeldung: Nur der Besitzer (tenant_admin)
+dieses Mandanten sendet, andere Personen sehen die Werkzeuge, bekommen aber
+eine Absage.
+
 ## Aufräumen
 
 - **Schlüssel entfernen** (an der Zentrale, je Knoten): Die Zentrale
