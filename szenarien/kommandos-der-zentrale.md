@@ -3,7 +3,7 @@ id: szenario/kommandos-der-zentrale
 title: "Kommandos der Zentrale — Ping, Sicherung, Neustartplan und Service für Mandanten-Besitzer"
 audience: [server_admin, tenant_admin, support]
 applies_from: "0.1.527"
-checked_against: "0.1.530"
+checked_against: "0.1.531"
 checked_on: 2026-12-20
 lang: de
 tags: [flotte, kommandos, zentrale, fleet, command, sicherung, neustart, serviceportal, nachricht, command.failed]
@@ -108,6 +108,24 @@ auslösen, immer nur innerhalb dieses Mandanten.
 Kommandozeile: `sudo oaap fleet command accept instance.restart --tenant
 <kürzel>` am Knoten, `sudo oaap fleet command link <knoten> --tenant
 <kürzel dort> --for <mandant hier>` an der Zentrale.
+
+**Ohne Portal (ab 0.1.531):** Dasselbe geht für den Mandanten-Admin per API
+und MCP, mit einem Schlüssel aus **Zugänge**:
+
+```
+curl -H "Authorization: Bearer $OAAP_KEY" https://<zentrale>/api/v1/tenant/fleet-commands
+curl -X POST -H "Authorization: Bearer $OAAP_KEY" -H "Content-Type: application/json" \
+  -d '{"node":"<knoten>","tenant":"<kürzel dort>","verb":"instance.restart","instance":"<instanz>"}' \
+  https://<zentrale>/api/v1/tenant/fleet-commands
+```
+
+Die Antwort nennt einen Auftrag; `GET /api/v1/tenant/jobs/<auftrag>` zeigt
+danach die Nummer des Kommandos, die Liste seinen Stand. Für KI-Clients
+(Claude Code, VS Code): `claude mcp add --transport http flotte
+https://<zentrale>/api/v1/tenant/mcp --header "Authorization: Bearer
+${OAAP_KEY}"` – Werkzeuge `fleet_service_list` und `fleet_service_send`.
+Es geht nur, was auch die Karte zeigt; der Server-Admin bekommt hier eine
+Absage und nimmt Seite oder Kommandozeile.
 
 ## Aufräumen
 
