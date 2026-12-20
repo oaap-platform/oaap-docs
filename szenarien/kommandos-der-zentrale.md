@@ -3,7 +3,7 @@ id: szenario/kommandos-der-zentrale
 title: "Kommandos der Zentrale — Ping, Sicherung, Neustartplan und Service für Mandanten-Besitzer"
 audience: [server_admin, tenant_admin, support]
 applies_from: "0.1.527"
-checked_against: "0.1.529"
+checked_against: "0.1.530"
 checked_on: 2026-12-20
 lang: de
 tags: [flotte, kommandos, zentrale, fleet, command, sicherung, neustart, serviceportal, nachricht, command.failed]
@@ -159,6 +159,11 @@ sechs Stunden zurück, steht die Antwort weiter in der Liste und im
 Protokoll, eine Mail kommt aber nicht mehr (seit 0.1.529). So schickt eine
 Zentrale nach einem Update oder nach langer Pause keine alten Antworten
 als neue Mails.
+
+Je Kommando kommt höchstens eine Mail (seit 0.1.530). War ein Knoten weg
+und kam „keine Antwort“, lehnt er das abgelaufene Kommando bei seiner
+Rückkehr ab („abgelaufen“). Diese Ablehnung steht in der Liste und im
+Protokoll, eine zweite Mail gibt es nicht.
 
 ## Wenn es klemmt
 
