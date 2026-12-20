@@ -3,7 +3,7 @@ id: szenario/kommandos-der-zentrale
 title: "Kommandos der Zentrale — Ping, Sicherung, Neustartplan und Service für Mandanten-Besitzer"
 audience: [server_admin, tenant_admin, support]
 applies_from: "0.1.527"
-checked_against: "0.1.528"
+checked_against: "0.1.529"
 checked_on: 2026-12-20
 lang: de
 tags: [flotte, kommandos, zentrale, fleet, command, sicherung, neustart, serviceportal, nachricht, command.failed]
@@ -154,11 +154,20 @@ sie sofort oder nur im Wochenbericht kommt, steht im Portal unter
 **Nachrichten → Verteiler**. Dort lässt sich der Typ wie jeder andere einem
 Verteiler zuordnen.
 
+Gemeldet wird nur, was neu ist: Liegt der Ablauf eines Kommandos mehr als
+sechs Stunden zurück, steht die Antwort weiter in der Liste und im
+Protokoll, eine Mail kommt aber nicht mehr (seit 0.1.529). So schickt eine
+Zentrale nach einem Update oder nach langer Pause keine alten Antworten
+als neue Mails.
+
 ## Wenn es klemmt
 
 - **„keine Antwort“:** Meldet sich der Knoten überhaupt (Spalte
   „zuletzt gesehen“)? Waren die Kommandos am Knoten an, als gesendet
   wurde?
+- **Nach dem Wiedereinschalten fehlen Verben:** `enable` beginnt wieder
+  mit ping und status.send. Die übrigen Verben am Knoten neu freigeben
+  (`oaap fleet command accept <verb>`).
 - **„Signatur stimmt nicht“:** Der Schlüssel an der Zentrale ist alt (der
   Knoten wurde aus- und wieder eingeschaltet). Neu zeigen und einfügen; er
   ersetzt den alten.
