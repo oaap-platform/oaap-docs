@@ -132,7 +132,10 @@ der Zentrale ein MCP-Gateway und ist er mit mindestens einem Knoten
 verknüpft, nennt die Plattform dem Gateway von selbst den Server
 **`fleet-service`**. Einmal einrichten im MCP-Gateway (Seite **Server** →
 `fleet-service`): im **Katalog** `fleet_service_list` und
-`fleet_service_send` mit **„In Sicht legen“** in die Sicht des Chats legen.
+`fleet_service_send` mit **„In Sicht legen“** in die Sicht des Chats legen
+und den Server `fleet-service` auf **grün** stellen. Eine neue Quelle steht
+dort zunächst auf rot, und ein grünes Gespräch nutzt keine rote Sicht. Die
+Daten verlassen den Knoten nicht (ab 0.1.534).
 Danach fragt der Mandanten-Admin im Chat zum Beispiel „Starte auf
 <knoten> die Instanz <instanz> neu“; der Chat zeigt vorher eine
 Bestätigung. Es zählt seine Anmeldung: Nur der Besitzer (tenant_admin)
