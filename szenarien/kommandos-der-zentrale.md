@@ -143,13 +143,16 @@ Absage und nimmt Seite oder Kommandozeile.
 
 ## Was die Zustände heißen
 
-| Stand | heißt |
-|---|---|
-| wartet | gesendet, noch keine Antwort, noch nicht abgelaufen |
-| angenommen | der Knoten arbeitet; das Ergebnis folgt |
-| erledigt / fehlgeschlagen | das Ergebnis, mit Text |
-| abgelehnt | der Knoten hat es geprüft und nicht ausgeführt, mit Grund |
-| keine Antwort | bis zum Ablauf (15 Minuten) kam nichts zurück — das ist **keine** Ablehnung |
+| Stand | in der API (`state`) | heißt |
+|---|---|---|
+| wartet | `waiting` | gesendet, noch keine Antwort, noch nicht abgelaufen |
+| angenommen | `accepted` | der Knoten arbeitet; das Ergebnis folgt |
+| erledigt / fehlgeschlagen | `done` / `failed` | das Ergebnis, mit Text |
+| abgelehnt | `refused` | der Knoten hat es geprüft und nicht ausgeführt, mit Grund |
+| keine Antwort | `no_answer` | bis zum Ablauf (15 Minuten) kam nichts zurück — das ist **keine** Ablehnung |
+
+Die Seite zeigt die deutschen Wörter, REST und MCP liefern ab 0.1.532 die
+englischen Codes (Programme lesen sie; die Werkzeugbeschreibung erklärt sie).
 
 ## Nachricht bei Misserfolg (ab 0.1.528)
 
