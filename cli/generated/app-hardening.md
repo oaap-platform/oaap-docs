@@ -2,8 +2,8 @@
 id: cli/app/hardening
 title: "oaap app hardening"
 audience: [server_admin]
-checked_against: "0.1.528"
-checked_on: 2026-12-20
+checked_against: "0.1.546"
+checked_on: 2026-12-23
 lang: en
 tags: [cli, app]
 ---
@@ -30,4 +30,4 @@ oaap app hardening [--compress {on,off}] [--headers {on,off}]
 | `--compress COMPRESS` | encode zstd gzip at the gateway (default on) (one of `on`, `off`) |
 | `--headers HEADERS` | HSTS (https only), nosniff, Referrer-Policy where the app sets none (default on) (one of `on`, `off`) |
 
-Generated from the parser of reference 0.1.528. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.546. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

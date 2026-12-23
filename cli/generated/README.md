@@ -2,8 +2,8 @@
 id: cli/generated
 title: "OAAP CLI reference (generated)"
 audience: [server_admin, support]
-checked_against: "0.1.528"
-checked_on: 2026-12-20
+checked_against: "0.1.546"
+checked_on: 2026-12-23
 lang: en
 tags: [cli]
 ---
@@ -11,7 +11,7 @@ tags: [cli]
 
 # OAAP CLI reference (generated)
 
-Every command of reference 0.1.528, generated from the parser by `oaap help --markdown`. Examples, warnings and the reasons behind a command are in the [hand-written CLI reference](../README.md).
+Every command of reference 0.1.546, generated from the parser by `oaap help --markdown`. Examples, warnings and the reasons behind a command are in the [hand-written CLI reference](../README.md).
 
 ## Commands of the wrapper
 
@@ -20,6 +20,7 @@ Every command of reference 0.1.528, generated from the parser by `oaap help --ma
 | `oaap status` | no | node health without the portal: version, profiles, core services, apps, host care, disk; ends HEALTHY or DEGRADED (exit 1) |
 | `oaap version` | no | the installed platform version |
 | `sudo oaap setup-token` | yes | URL and one-time token to create the first admin, until setup is done |
+| `sudo oaap menu [number ...]` | yes | text menu for the common tasks: state, updates, apps, backup; numbers jump straight to a place, 0 = back, q = quit |
 | `sudo oaap update [--check]` | yes | update the platform from Git (--check: only say whether there is a newer version) |
 | `sudo oaap uninstall [--purge] [--yes]` | yes | remove the platform from this node; --purge also deletes all data |
 
@@ -119,6 +120,7 @@ Called by update, install, the portal or a timer; listed so they can be recognis
 | [`oaap app migrate-assertion-key`](app-migrate-assertion-key.md) | make the node's assertion key if it is missing (0.1.302, oaap.core.identity 2.11) |
 | [`oaap app migrate-care-url`](app-migrate-care-url.md) | the care door listener and OAAP_CARE_URL for every instance (0.1.223, RFC-0069 stage 3) |
 | [`oaap app migrate-connect`](app-migrate-connect.md) | prepare the tunnel's directories and route (called by update) |
+| [`oaap app migrate-fleet-model`](app-migrate-fleet-model.md) | the fleet's types in the hub's twin |
 | [`oaap app migrate-guard`](app-migrate-guard.md) | the secret-file guard into old instance sites (RFC-0084, called by update) |
 | [`oaap app migrate-hardening`](app-migrate-hardening.md) | compression and refused methods into old instance sites (RFC-0140, called by update) |
 | [`oaap app migrate-identity-headers`](app-migrate-identity-headers.md) | carry RFC-0040's identity headers into sites written before 0.1.107 |
@@ -134,6 +136,7 @@ Called by update, install, the portal or a timer; listed so they can be recognis
 | [`oaap app migrate-tenant-places`](app-migrate-tenant-places.md) | give each tenant its address <label>.<node> (RFC-0042 T1/T2) |
 | [`oaap app migrate-tenant-routes`](app-migrate-tenant-routes.md) | put the tenant boundary into gateway sites written before oaap.core.tenant 0.2 |
 | [`oaap app migrate-tenants`](app-migrate-tenants.md) | create the default tenant and stamp what belongs to it (RFC-0022 stage 2) |
+| [`oaap app migrate-upstreams`](app-migrate-upstreams.md) | a connection of its own for every request to an app (0.1.539) |
 | [`oaap app process-deploys`](app-process-deploys.md) | work the deploy spool (called by the path unit and the portal) |
 | [`oaap app rehearsal-index`](app-rehearsal-index.md) | measure what a rehearsal would cost, where the portal can read it (spec 2.15) |
 | [`oaap app restore-instances`](app-restore-instances.md) | bring instances back after a restore (called by install) |

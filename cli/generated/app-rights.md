@@ -2,8 +2,8 @@
 id: cli/app/rights
 title: "oaap app rights"
 audience: [server_admin]
-checked_against: "0.1.528"
-checked_on: 2026-12-20
+checked_against: "0.1.546"
+checked_on: 2026-12-23
 lang: en
 tags: [cli, app]
 ---
@@ -37,4 +37,4 @@ oaap app rights [--title TITLE] [--why WHY]
 | `--audience AUDIENCE` | publish: tenant (default) or addressed (one of ``, `tenant`, `addressed`) |
 | `--group GROUP` | write: the group type the instance writes on objects of the type (D11); with revoke only the group goes |
 
-Generated from the parser of reference 0.1.528. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.546. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

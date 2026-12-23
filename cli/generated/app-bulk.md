@@ -2,8 +2,8 @@
 id: cli/app/bulk
 title: "oaap app bulk"
 audience: [server_admin]
-checked_against: "0.1.528"
-checked_on: 2026-12-20
+checked_against: "0.1.546"
+checked_on: 2026-12-23
 lang: en
 tags: [cli, app]
 ---
@@ -18,7 +18,8 @@ update, promote or rebuild everything that is due, one after another, stopping a
 ## Usage
 
 ```sh
-oaap app bulk [--as USER] {plan,start,run,stop,list} [rest ...]
+oaap app bulk [--as USER] [--app ID] [--tenant LABEL]
+                     {plan,start,run,stop,list} [rest ...]
 ```
 
 ## Arguments
@@ -28,5 +29,7 @@ oaap app bulk [--as USER] {plan,start,run,stop,list} [rest ...]
 | `verb` | (one of `plan`, `start`, `run`, `stop`, `list`) |
 | `rest` | -- |
 | `--as USER` | for start: the portal user (an active server_admin) in whose name every step runs -- the node takes a step only from a signed-in person, never from 'root' |
+| `--app ID` | for plan and start: only instances of this app (its id; may be given more than once) (repeatable) |
+| `--tenant LABEL` | for plan and start: only instances of this tenant |
 
-Generated from the parser of reference 0.1.528. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.546. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

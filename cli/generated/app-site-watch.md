@@ -2,8 +2,8 @@
 id: cli/app/site-watch
 title: "oaap app site-watch"
 audience: [server_admin]
-checked_against: "0.1.528"
-checked_on: 2026-12-20
+checked_against: "0.1.546"
+checked_on: 2026-12-23
 lang: en
 tags: [cli, app]
 ---
@@ -29,4 +29,4 @@ oaap app site-watch [--tenant INSTANCE_TENANT] name {on,off}
 | `switch` | (one of `on`, `off`) |
 | `--tenant INSTANCE_TENANT` | tenant label: read the instance as a NAME inside this tenant (also: <tenant>/<name>) |
 
-Generated from the parser of reference 0.1.528. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.546. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).

@@ -29,12 +29,44 @@ Grundsätze:
   fragt die CLI versteckt ab, wenn man sie nicht als Argument angibt —
   so landen sie nicht in der Shell-Historie.
 
-Inhalt: [Knoten](#knoten) · [Apps](#apps) · [Konfiguration &
+Inhalt: [Menü](#das-menü-sudo-oaap-menu) · [Knoten](#knoten) · [Apps](#apps) · [Konfiguration &
 Adressen](#konfiguration--adressen) · [Deployment](#deployment-test--produktiv) ·
 [Store](#store) · [Netz: extern & Edge](#netz-externer-name--edge) ·
 [Betrieb](#betrieb-backup-benutzer-flotte) · [Diagnose](#diagnose)
 
 ---
+
+## Das Menü: `sudo oaap menu`
+
+> Geprüft gegen Referenz **0.1.546** (2026-12-23).
+
+Für alles, dessen Syntax man nicht im Kopf hat: Das Menü führt über Nummern
+zum Ziel und ruft dann die normalen Befehle auf.
+
+- `0` ist überall **Zurück**, `q` überall **Beenden**.
+- Vor jeder Änderung stehen ein Satz und der genaue Befehl. Erst `j` startet.
+- Apps, Mandanten und Personen wählen Sie aus einer Liste. In langen Listen
+  suchen Sie mit Buchstaben, mindestens zwei.
+- Eine Stelle, die Sie oft brauchen, erreichen Sie direkt: `sudo oaap menu 2 2`
+  öffnet „Alle Apps aktualisieren“. Bestätigen müssen Sie trotzdem.
+
+| Nummer | Bereich | Darin |
+| --- | --- | --- |
+| 1 | Zustand ansehen | was nicht stimmt, alles im Einzelnen, Pflege des Servers |
+| 2 | Aktualisieren und neu bauen | Plattform, alle Apps aktualisieren, Getestete übernehmen, neu bauen, laufende Sammelaktion |
+| 3 | Apps | Protokoll, Neustart, Schlafen und Wecken, Wartung, Adresse |
+| 4 | Sicherung | Zeitplan, Umfang, jetzt sichern |
+
+Über SSH geht es in einem Schritt mit `ssh -t <knoten> sudo oaap menu`. Das `-t`
+ist nötig, damit das Menü ein Terminal hat. Für Skripte ist das Menü nicht
+gedacht; nehmen Sie dort den Befehl, den es anzeigt.
+
+Sammelaktionen lassen sich auch ohne Menü eingrenzen:
+
+```sh
+sudo oaap app bulk plan update --tenant <mandant>
+sudo oaap app bulk start update --as <benutzer> --app <app-kennung>
+```
 
 ## Knoten
 

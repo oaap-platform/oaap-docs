@@ -2,8 +2,8 @@
 id: cli/gate
 title: "oaap gate"
 audience: [server_admin, support]
-checked_against: "0.1.528"
-checked_on: 2026-12-20
+checked_against: "0.1.546"
+checked_on: 2026-12-23
 lang: en
 tags: [cli, gate]
 ---
@@ -57,4 +57,4 @@ Whether an action needs `sudo` is read from the rule the node enforces, with the
 | `withdraw` | yes |
 | `revoke` | yes |
 
-Generated from the parser of reference 0.1.528. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
+Generated from the parser of reference 0.1.546. Examples and the reasons behind a command: [hand-written CLI reference](../README.md).
