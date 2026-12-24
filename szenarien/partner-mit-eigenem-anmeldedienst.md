@@ -6,15 +6,18 @@ applies_from: "0.1.297"
 checked_against: "0.1.301"
 checked_on: 2026-11-18
 lang: de
-tags: [anmeldung, keycloak, broker, entra, google, partner, erstanmeldung, idp, sso]
+tags: [anmeldung, keycloak, broker, entra, google, github, partner, erstanmeldung, idp, sso]
 ---
 # Partner und Kunden mit eigenem Anmeldedienst — Broker vor dem Realm des Mandanten
 
 > Geprüft gegen Referenz **0.1.297** (2026-11-18) auf `oaap-test` mit
 > Keycloak 26.7.4: Broker lesen, offen/geschlossen, Ablehnung der
-> Erstanmelde-Richtlinie, Quittung, Eintrag im Mandantenlog. **Nicht
-> gemessen:** eine echte Anmeldung über einen fremden Dienst (Entra,
-> Google) im Browser und der Gruppen-Mapper am Broker. Spezifikation:
+> Erstanmelde-Richtlinie, Quittung, Eintrag im Mandantenlog. Mit 0.1.301
+> kam eine Anmeldung über ein zweites Keycloak als fremden Dienst dazu,
+> samt Gruppen-Mapper am Broker, bis in Forgejo. **Nicht gemessen:** eine
+> echte Anmeldung über Google, GitHub oder Entra; was dort über die
+> Oberflächen der Anbieter steht, stammt nicht aus einem eigenen Test.
+> Spezifikation:
 > `oaap.core.tenant` 1.8 §2.10.1, RFC-0091. Platzhalter: `<mandant>`,
 > `<konnektor>`, `beispiel.de`, `partner.example`.
 
@@ -113,7 +116,15 @@ geschlossen. Meist haben Kunden verschiedene Domänen oder private
 Konten. Dann bleibt das Feld leer, und der Broker ist **offen**:
 Jedes Google-Konto der Welt kommt dann bis in den Realm.
 
-**Prüfen:** `google` steht in der Liste.
+Google verlangt eine Weiterleitungsadresse mit HTTPS und öffentlicher
+Domäne. Ein Keycloak, das nur einen Namen im LAN hat, geht nicht.
+
+**GitHub** geht genauso: In GitHub unter *Developer settings* eine
+OAuth-App mit der Weiterleitungsadresse aus Keycloak anlegen, dann
+*Identity providers* → *GitHub* mit Client-ID und Geheimnis. Dieser
+Broker ist **immer offen**, denn eine Beschränkung kennt OAAP dort nicht.
+
+**Prüfen:** `google` (oder `github`) steht in der Liste.
 
 ### Schritt 4: OAAP lesen lassen
 
@@ -259,6 +270,49 @@ deaktiviert ist.
 --off`. Der Client wird deaktiviert, nicht gelöscht; der Realm lehnt
 danach jede Anmeldung über ihn ab. Beim Entfernen der Instanz passiert
 dasselbe.
+
+## Entra im Unternehmen: was mit der IT des Kunden zu klären ist
+
+Die Schritte oben reichen für die Technik. Im Unternehmen gehört die
+eine Hälfte der Einrichtung der IT des Kunden. Diese Punkte vorher
+klären:
+
+| Thema | Vorgehen |
+|---|---|
+| App-Registrierung | Legt die Kunden-IT an und liefert Verzeichnis-ID, Client-ID und Geheimnis. |
+| Wer hinein darf | In Entra an der Unternehmensanwendung „Zuweisung erforderlich“ einschalten. Sonst kommt jeder aus dem Verzeichnis bis in den Realm. |
+| Zweiter Faktor, Gerätevorgaben | Bleiben in Entra (Conditional Access). |
+| Ablauf des Geheimnisses | Geheimnisse laufen in Entra ab. Termin und zuständige Person notieren, sonst geht die Anmeldung plötzlich nicht mehr. |
+| Austritt | Ein in Entra gesperrtes Konto kann sich nicht neu anmelden. Eine laufende OAAP-Sitzung endet dadurch nicht sofort; dafür die Person in OAAP deaktivieren. |
+| Mehrere Firmen | Je Firma ein eigener Broker mit eigenem Alias, z. B. `kunde-a-entra`, `partner-b-entra`. Nie ein gemeinsamer mit `common`. |
+
+### Verschiedene Rollen je Entra-Gruppe
+
+„Hardcoded Group“ (Schritt 7) legt alle Personen eines Brokers in
+dieselbe Gruppe. Sollen sie sich unterscheiden:
+
+1. Den Broker als *OpenID Connect* anlegen statt über *Microsoft*, mit
+   der Discovery-Adresse des **einen** Verzeichnisses:
+   `https://login.microsoftonline.com/<verzeichnis-id>/v2.0/.well-known/openid-configuration`
+2. In Entra **App-Rollen** anlegen und den Gruppen zuweisen. Sie kommen
+   mit lesbarem Namen im Claim `roles` an. Entra-Gruppen kommen dagegen
+   als IDs, und bei sehr vielen Gruppen fehlt die Liste im Token.
+3. Am Broker je App-Rolle einen Mapper „Advanced Claim to Group“ anlegen,
+   der den Claim `roles` auf eine Gruppe im Realm abbildet. *Sync mode
+   override* auf *Force*, damit Änderungen bei jeder Anmeldung ankommen.
+4. Die Realm-Gruppen wie in Schritt 7 mit `--role-map` abbilden.
+   `keyuser` und `admin` vergibt weiterhin ein Mensch.
+
+**Prüfen:** Nach einer Testanmeldung steht die Person in der
+Keycloak-Konsole in der erwarteten Gruppe, und
+`sudo oaap tenant log <mandant>` zeigt `user.idp-role-sync`.
+
+### Andere Dienste im Unternehmen
+
+Okta, Ping oder ADFS gehen über *OpenID Connect* oder *SAML*. Sie gelten
+als offen, bis der Betreiber sie quittiert (Schritt 6). Ein lokales
+Active Directory bindet Keycloak über LDAP an (*User federation*). Das
+ist kein Broker; OAAP hat diesen Weg bisher nicht geprüft.
 
 ## 3. Was heute noch nicht geht
 
