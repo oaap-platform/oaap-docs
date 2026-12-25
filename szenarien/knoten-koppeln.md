@@ -182,7 +182,15 @@ sudo oaap fleet pair apply /root/<knoten>.oaap-pair --classes alive,metrics,stat
   Code für denselben Namen hebt das wieder auf.
 - **Am Knoten entkoppeln:** auf der Karte *Kopplung* → *Kopplung lösen*
   (`sudo oaap fleet pair unpair`). Der Knoten gibt seinen Schlüssel beim
-  Eingang zurück und sendet nichts mehr.
+  Eingang zurück und sendet nichts mehr. Waren Kommandos der Zentrale
+  eingeschaltet, sind sie danach aus, ebenso beim Wechsel zu einer anderen
+  Zentrale (ab 0.1.565). Der alte Kommandoschlüssel gilt dann nicht mehr.
+- **Eine Zentrale am Eingang entfernen** (ab 0.1.565): am Eingang auf der
+  Karte *Eingang für eine Zentrale* neben ihrem Namen → *Entfernen*
+  (`sudo oaap fleet pair remove-hub <zentrale>`). Damit enden ihr Schlüssel,
+  ihr Recht auf neue Codes und die Schlüssel aller Knoten, die sie hier
+  gekoppelt hat. Diese Knoten müssen danach neu gekoppelt werden. Nur den
+  Schlüssel mit `oaap key revoke` zu widerrufen genügt nicht.
 - **Stand ansehen:** `sudo oaap fleet pair show` (enthält keine
   Geheimnisse).
 
@@ -201,6 +209,8 @@ sudo oaap fleet pair apply /root/<knoten>.oaap-pair --classes alive,metrics,stat
 | *Dieser Knoten ist keine Zentrale (Profil 'fleet-hub').* | Codes erzeugt nur eine Zentrale. |
 | *Das ist das Angebot eines Eingangs; es gehört an die Zentrale.* / *… kein Angebot eines Eingangs, sondern ein Code …* | Die Datei ist an der falschen Seite gelandet. Siehe die Regel oben. |
 | *Der Knoten ist gerade beschäftigt (ein Bau läuft). In ein paar Minuten noch einmal.* | Die Gegenseite baut gerade etwas (ein Update, eine App). Die Anfrage wurde zurückgezogen und die Datei **nicht** verbraucht: innerhalb der 15 Minuten mit derselben Datei noch einmal. |
+| *Gerade läuft eine andere Kopplung. In einer Minute noch einmal.* | Der Eingang nimmt einen Anruf zur Zeit an. Die Datei ist **nicht** verbraucht. |
+| *Dieser Knoten nimmt keine Kopplungen an.* | Er ist kein Eingang (Profile `broker` und `exposed`, öffentlicher Name). |
 | *Zu viele Versuche -- eine Minute warten.* | Fünf Fehlversuche in fünf Minuten an derselben Tür. Danach geht ein Versuch je Minute. |
 
 **Der Knoten ist gekoppelt, kommt an der Zentrale aber nicht an:**
